@@ -13,13 +13,13 @@ const API_BASE = 'http://127.0.0.1:8000/api/v1';
 
 // Örnek veri (alan adları proje dokümanındaki events tablosuna göre). Koordinatlar yaklaşık örnektir.
 const MOCK_EVENTS = [
-  { id: 1, baslik: 'Yapay Zeka ve Kariyer Zirvesi', kategori: 'Konferans', baslangic: '2026-12-10T14:00', konum_adi: 'Tınaztepe Kampüsü, Kültür Merkezi', enlem: 38.3695, boylam: 27.2030, durum: 'yaklaşan', topluluk: 'Yönetim Bilişim Kulübü' },
+  { id: 1, baslik: 'Yapay Zeka ve Kariyer Zirvesi', kategori: 'Konferans', baslangic: '2026-12-10T14:00', konum_adi: 'Tınaztepe Kampüsü, Kültür Merkezi', enlem: 38.3695, boylam: 27.2030, durum: 'yaklaşan', topluluk: 'Yönetim Bilişim Sistemleri Topluluğu (YBST)' },
   { id: 2, baslik: 'Kış Konseri', kategori: 'Konser', baslangic: '2026-12-12T19:00', konum_adi: 'Tınaztepe Kampüsü, Açık Hava Sahnesi', enlem: 38.3669, boylam: 27.2058, durum: 'yaklaşan', topluluk: 'Müzik Topluluğu' },
   { id: 3, baslik: 'Siber Güvenlik Atölyesi', kategori: 'Atölye', baslangic: '2026-12-07T10:00', konum_adi: 'Dokuzçeşmeler Kampüsü, Laboratuvar 2', enlem: 38.3853, boylam: 27.1812, durum: 'devam ediyor', topluluk: 'Siber Güvenlik Topluluğu' },
   { id: 4, baslik: 'Girişimcilik Semineri', kategori: 'Seminer', baslangic: '2026-12-15T13:30', konum_adi: 'Dokuzçeşmeler Kampüsü, Konferans Salonu', enlem: 38.3850, boylam: 27.1815, durum: 'yaklaşan', topluluk: 'Girişimcilik Topluluğu' },
   { id: 5, baslik: 'Fotoğraf Yürüyüşü', kategori: 'Etkinlik', baslangic: '2026-12-01T11:00', konum_adi: 'Alsancak', enlem: 38.434, boylam: 27.142, durum: 'tamamlandı', topluluk: 'Fotoğrafçılık Kulübü' },
   { id: 6, baslik: 'Tiyatro Gecesi', kategori: 'Etkinlik', baslangic: '2026-12-18T20:00', konum_adi: 'Tınaztepe Kampüsü, Tiyatro Salonu', enlem: 38.3706, boylam: 27.2011, durum: 'yaklaşan', topluluk: 'Tiyatro Topluluğu' },
-  { id: 7, baslik: 'Kariyer Günleri', kategori: 'Konferans', baslangic: '2026-12-11T10:00', konum_adi: 'Kültürpark, Fuar Alanı', enlem: 38.4326, boylam: 27.1456, durum: 'yaklaşan', topluluk: 'Yönetim Bilişim Kulübü' },
+  { id: 7, baslik: 'Kariyer Günleri', kategori: 'Konferans', baslangic: '2026-12-11T10:00', konum_adi: 'Kültürpark, Fuar Alanı', enlem: 38.4326, boylam: 27.1456, durum: 'yaklaşan', topluluk: 'Yönetim Bilişim Sistemleri Topluluğu (YBST)' },
   { id: 8, baslik: 'Sahil Koşusu', kategori: 'Etkinlik', baslangic: '2026-12-13T09:00', konum_adi: 'Karşıyaka Sahili', enlem: 38.4589, boylam: 27.1167, durum: 'yaklaşan', topluluk: 'Spor Topluluğu' },
   { id: 9, baslik: 'Kitap Takas Günü', kategori: 'Etkinlik', baslangic: '2026-12-16T12:00', konum_adi: 'Konak, Kemeraltı', enlem: 38.4189, boylam: 27.1287, durum: 'yaklaşan', topluluk: 'Kitap Kulübü' }
 ];

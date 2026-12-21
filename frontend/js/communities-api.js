@@ -1,7 +1,7 @@
 // Topluluk verisi (UNI-38). api.js'e dokunmadan çalışır: örnek veri açıkken MOCK_COMMUNITIES, normalde GET /communities.
 // Alan adları proje dokümanı Bölüm 6'daki communities / community_categories tablosuna göre.
 const MOCK_COMMUNITIES = [
-  { id: 1, ad: 'Yönetim Bilişim Kulübü', fakulte: 'İşletme Fakültesi', aciklama: 'Bilişim sistemleri, veri ve kariyer üzerine seminer ve atölyeler düzenler.', faaliyet_alanlari: ['Teknoloji', 'Kariyer'], basvuru_url: 'https://example.com/uyelik-formu' },
+  { id: 1, ad: 'Yönetim Bilişim Sistemleri Topluluğu (YBST)', fakulte: 'İşletme Fakültesi', aciklama: 'Bilişim sistemleri, veri ve kariyer üzerine seminer ve atölyeler düzenler.', faaliyet_alanlari: ['Teknoloji', 'Kariyer'], basvuru_url: 'https://example.com/uyelik-formu', logo_url: '../assets/topluluk/ybs.webp' },
   { id: 2, ad: 'Müzik Topluluğu', fakulte: 'Güzel Sanatlar Fakültesi', aciklama: 'Konserler, açık mikrofon geceleri ve müzik atölyeleri.', faaliyet_alanlari: ['Sanat', 'Müzik'] },
   { id: 3, ad: 'Siber Güvenlik Topluluğu', fakulte: 'Mühendislik Fakültesi', aciklama: 'CTF yarışmaları, güvenlik eğitimleri ve sektör buluşmaları.', faaliyet_alanlari: ['Teknoloji'] },
   { id: 4, ad: 'Girişimcilik Topluluğu', fakulte: 'İktisadi ve İdari Bilimler Fakültesi', aciklama: 'Girişimci konuşmaları, fikir yarışmaları ve mentorluk programları.', faaliyet_alanlari: ['Kariyer', 'İş Dünyası'] },

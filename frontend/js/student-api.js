@@ -8,7 +8,7 @@ const MOCK_OGRENCI = {
   bolum: 'Yönetim Bilişim Sistemleri',
   sinif: 3,
   ilgi: ['Yapay Zeka', 'Girişimcilik', 'Siber Güvenlik', 'Müzik', 'Tiyatro'],
-  uyelikler: ['Yönetim Bilişim Kulübü', 'Girişimcilik Topluluğu'],
+  uyelikler: ['Yönetim Bilişim Sistemleri Topluluğu (YBST)', 'Girişimcilik Topluluğu'],
   bekleyen: ['Siber Güvenlik Topluluğu'],
   kayitli: [1]
 };
@@ -46,9 +46,9 @@ kayitHesapla();
 const MOCK_ILGI_ETIKET = { 1: 'Yapay Zeka', 3: 'Siber Güvenlik', 4: 'Girişimcilik', 2: 'Müzik', 6: 'Tiyatro' };
 
 const MOCK_DUYURULAR = !USE_MOCK ? [] : [
-  { id: 1, topluluk: 'Yönetim Bilişim Kulübü', baslik: 'Yapay Zeka ve Kariyer Zirvesi için kontenjan sınırlıdır, erken kayıt önerilir.', tarih: '2026-12-06T09:30' },
+  { id: 1, topluluk: 'Yönetim Bilişim Sistemleri Topluluğu (YBST)', baslik: 'Yapay Zeka ve Kariyer Zirvesi için kontenjan sınırlıdır, erken kayıt önerilir.', tarih: '2026-12-06T09:30' },
   { id: 2, topluluk: 'Girişimcilik Topluluğu', baslik: 'Girişimcilik Semineri konuşmacıları açıklandı. Program yakında paylaşılacak.', tarih: '2026-12-05T17:00' },
-  { id: 3, topluluk: 'Yönetim Bilişim Kulübü', baslik: 'Dönem sonu buluşması için anket açıldı, görüşlerinizi bekliyoruz.', tarih: '2026-12-03T12:15' }
+  { id: 3, topluluk: 'Yönetim Bilişim Sistemleri Topluluğu (YBST)', baslik: 'Dönem sonu buluşması için anket açıldı, görüşlerinizi bekliyoruz.', tarih: '2026-12-03T12:15' }
 ];
 
 // Önerinin nedeni: gerçek veride öğrencinin ilgi alanı etkinliğin başlığında, açıklamasında, türünde ya da topluluk adında geçiyorsa.
