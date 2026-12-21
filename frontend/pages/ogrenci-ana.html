@@ -128,7 +128,7 @@
       if (!GIRISLI) return;
       try {
         const v = await ogrenciAnaVeri();
-        document.getElementById('karsilama').textContent = 'Merhaba, ' + v.ogrenci.ad + '!';
+        document.getElementById('karsilama').textContent = USE_MOCK ? 'Merhaba!' : 'Merhaba, ' + v.ogrenci.ad + '!';
         document.getElementById('karsilama-alt').textContent = v.buHafta
           ? 'Bu hafta kampüste ' + v.buHafta + ' etkinlik var. Topluluklarının ve ilgi alanlarının öne çıkanları aşağıda.'
           : 'Bu hafta yaklaşan etkinlik görünmüyor. İlgi alanlarına göre önerilere göz atabilirsin.';

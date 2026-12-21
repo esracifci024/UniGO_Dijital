@@ -4,7 +4,7 @@
 // Bu dosya api.js'ten sonra yüklenmelidir (MOCK_EVENTS ve USE_MOCK oradan gelir).
 
 const MOCK_OGRENCI = {
-  ad: 'İkbal',
+  ad: 'Örnek Öğrenci',
   bolum: 'Yönetim Bilişim Sistemleri',
   sinif: 3,
   ilgi: ['Yapay Zeka', 'Girişimcilik', 'Siber Güvenlik', 'Müzik', 'Tiyatro'],
