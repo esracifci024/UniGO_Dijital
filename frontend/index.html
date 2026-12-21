@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniGo – DEÜ etkinliklerini keşfet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ziyaretci.css">
+  <link rel="stylesheet" href="css/aurora.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <div>
+        <h1>Kampüste ne olup <br>bittiğini <span class="vurgu">kaçırma.</span></h1>
+        <p>Dokuz Eylül Üniversitesi'ndeki konferans, konser, atölye ve topluluk etkinliklerini tek yerde bul, haritada gör, takvimine ekle.</p>
+        <div class="row">
+          <a id="hero-kayit" class="btn accent" href="pages/giris.html?kayit=ogrenci">Kayıt ol</a>
+          <a class="btn ghost" href="pages/etkinlikler.html">Etkinliklere göz at</a>
+        </div>
+      </div>
+      <img class="hero-mark" src="assets/logo/logo-mark-light.svg?v=9" alt="UniGo logosu">
+    </div>
+  </section>
+
+  <main>
+    <section class="section" aria-labelledby="etkinlik-baslik">
+      <div class="section-head">
+        <h2 id="etkinlik-baslik">Öne çıkan etkinlikler</h2>
+        <a href="pages/etkinlikler.html">Tüm etkinlikler</a>
+      </div>
+      <div class="h-scroll" id="etkinlikler" aria-live="polite"></div>
+    </section>
+
+    <section class="section" aria-labelledby="duyuru-baslik" id="duyurular-bolumu">
+      <div class="section-head">
+        <h2 id="duyuru-baslik">Dokuz Eylül'de Etkinlikler ve Duyurular</h2>
+      </div>
+      <div class="dy-filtre" id="duyuru-filtre" role="group" aria-label="Kategoriye göre filtrele" hidden></div>
+      <div class="dy-liste" id="duyurular" aria-live="polite"><div class="empty">Yükleniyor…</div></div>
+      <div class="dy-alt"><button class="btn ghost" type="button" id="duyuru-daha" hidden>Daha fazla göster</button></div>
+    </section>
+  </main>
+
+  <footer class="footer"><img class="footer-logo" src="assets/logo/footer-logo.svg" alt="UniGo"><span>© 2026 UniGo Dijital · Kampüsteki tüm etkinlikler tek yerde</span></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/gorsel.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/aurora.js"></script>
+  <script>
+    // Giriş yapmış öğrenci ana sayfaya girince kendi ana sayfasına yönlendirilir (UNI-25).
+    if (girisYapildiMi()) { location.replace('pages/ogrenci-ana.html'); }
+    renderNav('ana');
+
+    const DURUM = { 'yaklaşan': ['Yaklaşan', 'yaklasan'], 'devam ediyor': ['Devam Ediyor', 'devam'], 'tamamlandı': ['Tamamlandı', 'tamamlandi'] };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const tarihYaz = iso => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+    (async function () {
+      const kutu = document.getElementById('etkinlikler');
+      try {
+        // Öne çıkanlar: tamamlanmamış etkinliklerden en yakın 8 tanesi (liste başlangıç saatine göre gelir).
+        const events = (await apiGet('/events')).filter(e => e.durum !== 'tamamlandı').slice(0, 8);
+        if (!events.length) {
+          kutu.innerHTML = '<div class="empty">Şu anda yaklaşan etkinlik yok. Yakında burada olacak.</div>';
+          return;
+        }
+        kutu.innerHTML = events.map(e => {
+          const [ad, sinif] = DURUM[e.durum];
+          return `<a class="card" href="pages/etkinlik-detay.html?id=${encodeURIComponent(e.id)}">
+            <div class="cover has-img">${gorselImg(e, 'cover-img')}<span>${esc(e.kategori)}</span></div>
+            <div class="body">
+              <span class="badge ${sinif}">${ad}</span>
+              <h3>${esc(e.baslik)}</h3>
+              <div class="meta">${esc(e.konum_adi)}</div>
+              <div class="meta">${tarihYaz(e.baslangic)}</div>
+            </div>
+          </a>`;
+        }).join('');
+      } catch (err) {
+        kutu.innerHTML = '<div class="empty">Etkinlikler yüklenemedi. Sayfayı yenileyip tekrar deneyin.</div>';
+      }
+    })();
+  </script>
+  <script>
+    // Dokuz Eylül etkinlik ve duyuruları (UNI-63): veri backend'in GET /api/v1/duyurular uç noktasından gelir.
+    (function () {
+      const liste = document.getElementById('duyurular'), filtre = document.getElementById('duyuru-filtre'), daha = document.getElementById('duyuru-daha');
+      const ETIKET = { egitim: 'Eğitim', kariyer: 'Kariyer', kultur_sanat: 'Kültür ve Sanat', spor: 'Spor', eglence: 'Eğlence' };
+      const ADIM = 6;
+      let hepsi = [], secili = '', gorunen = ADIM;
+      const gun = d => new Date(d + 'T00:00:00Z').toLocaleDateString('tr-TR', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+      const tarihAraligi = d => d.bitis_tarihi && d.bitis_tarihi !== d.baslangic_tarihi ? gun(d.baslangic_tarihi) + ' – ' + gun(d.bitis_tarihi) : gun(d.baslangic_tarihi);
+      const guvenliLink = u => /^https?:\/\//i.test(u || '') ? u : '';
+      const bugun = new Date().toISOString().slice(0, 10);
+      const bitti = d => (d.bitis_tarihi || d.baslangic_tarihi) < bugun;
+      const kisalt = (t, n) => t && t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : (t || '');
+
+      function ciz() {
+        const sec = hepsi.filter(d => !secili || d.kategori === secili);
+        if (!sec.length) { liste.innerHTML = '<div class="empty">Bu kategoride duyuru yok.</div>'; daha.hidden = true; return; }
+        liste.innerHTML = sec.slice(0, gorunen).map(d => {
+          const link = guvenliLink(d.kaynak_link);
+          return `<article class="dy-kart${bitti(d) ? ' bitti' : ''}">
+            <div class="row"><span class="badge dy-kat">${esc(ETIKET[d.kategori] || d.kategori)}</span>${bitti(d) ? '<span class="badge tamamlandi">Tamamlandı</span>' : ''}</div>
+            <h3>${esc(d.baslik)}</h3>
+            <div class="meta">${esc(tarihAraligi(d))}</div>
+            ${d.yer ? `<div class="meta">${esc(d.yer)}</div>` : ''}
+            ${d.aciklama ? `<p>${esc(kisalt(d.aciklama, 140))}</p>` : ''}
+            <div class="dy-ayrinti">${d.duzenleyen ? `<span class="meta">${esc(d.duzenleyen)}</span>` : '<span></span>'}${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Kaynağa git</a>` : ''}</div>
+          </article>`;
+        }).join('');
+        daha.hidden = sec.length <= gorunen;
+      }
+
+      function filtreCiz() {
+        const kategoriler = [...new Set(hepsi.map(d => d.kategori))].filter(Boolean);
+        if (kategoriler.length < 2) { filtre.hidden = true; return; }
+        filtre.hidden = false;
+        filtre.innerHTML = ['', ...kategoriler].map(k => `<button type="button" class="chip dy-chip" data-k="${esc(k)}" aria-pressed="${k === secili}">${k ? esc(ETIKET[k] || k) : 'Tümü'}</button>`).join('');
+      }
+
+      filtre.addEventListener('click', e => {
+        const b = e.target.closest('[data-k]'); if (!b) return;
+        secili = b.dataset.k; gorunen = ADIM; filtreCiz(); ciz();
+      });
+      daha.addEventListener('click', () => { gorunen += ADIM; ciz(); });
+
+      (async function () {
+        // Örnek veri modunda (backend yok) duyuru gösterilmez; elle yazılmış veri kullanmıyoruz.
+        if (typeof USE_MOCK !== 'undefined' && USE_MOCK) { liste.innerHTML = '<div class="empty">Duyurular için backend gerekli.</div>'; return; }
+        try {
+          const res = await fetch(API_BASE + '/duyurular');
+          if (!res.ok) throw new Error(res.status);
+          const veri = await res.json();
+          // Yaklaşan ve devam edenler önce (yakın tarih üstte), tamamlananlar altta (en yeni önce)
+          hepsi = veri.sort((a, b) => bitti(a) - bitti(b)
+            || (bitti(a) ? b.baslangic_tarihi.localeCompare(a.baslangic_tarihi) : a.baslangic_tarihi.localeCompare(b.baslangic_tarihi)));
+          if (!hepsi.length) { liste.innerHTML = '<div class="empty">Henüz duyuru yok.</div>'; return; }
+          filtreCiz(); ciz();
+        } catch (err) {
+          liste.innerHTML = '<div class="empty">Duyurular yüklenemedi. Sayfayı yenileyip tekrar deneyin.</div>';
+        }
+      })();
+    })();
+  </script>
+  <script>
+  window.addEventListener('load', function () {
+    try {
+      var o = (typeof oturum === 'function') ? oturum() : null;
+      var d = document.getElementById('hero-kayit');
+      if (o && o.token && d) d.style.display = 'none';
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>

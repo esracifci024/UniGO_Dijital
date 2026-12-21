@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takvim – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/takvim.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="tk">
+    <section class="tk-hero hero-inner">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <h1>Takvim</h1>
+      <p>Etkinliklerini ay ay gör. Kayıtlı olduklarını lacivert noktayla işaretledik.</p>
+    </section>
+
+    <div class="tk-govde">
+      <section class="tk-ay" aria-label="Aylık takvim">
+        <div class="tk-bas">
+          <button type="button" id="tk-onceki" aria-label="Önceki ay">‹</button>
+          <h2 id="tk-baslik"></h2>
+          <button type="button" id="tk-sonraki" aria-label="Sonraki ay">›</button>
+          <button type="button" id="tk-bugun" class="tk-bugun-btn">Bugün</button>
+        </div>
+        <div class="tk-gunler" aria-hidden="true"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+        <div class="tk-izgara" id="tk-izgara"></div>
+        <div class="tk-lejant">
+          <span><i style="background:#0A1680"></i>Kayıtlı olduğun</span>
+          <span><i style="background:#F1B94C"></i>Devam eden</span>
+          <span><i style="background:#FB2943"></i>Yaklaşan</span>
+          <span><i style="background:#9AA3C7"></i>Tamamlanan</span>
+        </div>
+      </section>
+
+      <aside class="tk-yan">
+        <h2 id="tk-gun-baslik">Seçili gün</h2>
+        <div id="tk-gun-liste"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/student-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/aurora.js"></script>
+  <script src="../js/takvim.js"></script>
+  <script>renderNav('takvim');</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* Topluluklar sayfası (UNI-38) */
+.community-card .logo-mark.has-logo { background: #FFFFFF; border: 1px solid #E3E8F4; overflow: hidden; }
+.community-card .logo-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.community-card .logo-mark { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: var(--white); display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem; flex: none; }
+.community-card .top { display: flex; gap: .9rem; align-items: center; padding: 1rem 1rem 0; }
+.community-card .top h3 { margin: 0; }
+.community-card .body { padding-top: .75rem; }
+.community-card { position: relative; }
+.community-card .kart-link { color: inherit; text-decoration: none; }
+.community-card .kart-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }   /* kartın tamamı tıklanır */
+.community-card .kart-link:focus-visible::after { outline: 3px solid var(--gold); outline-offset: 2px; }
+.community-card .body p { overflow-wrap: anywhere; }
+.community-card .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .5rem; }
+
+/* Topluluk bilgi sayfası (topluluk-detay.html, UNI-72) */
+[hidden] { display: none !important; }
+.td { padding: 1.2rem var(--gutter, 2rem) 3rem; }
+.td-geri { display: inline-block; margin-bottom: 1rem; color: var(--navy); font-weight: 600; text-decoration: none; }
+.td-geri:hover { text-decoration: underline; }
+/* Kapak: logo açık renkli bir zeminde, kırpılmadan ve ortada durur. Logosu olmayan topluluk baş harflerle gösterilir. */
+.td-foto { position: relative; height: clamp(190px, 26vw, 260px); border-radius: 20px; overflow: hidden; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+.td-foto.logolu { background: linear-gradient(135deg, #EEF3FF, #FBEDB0); border: 1px solid var(--line); }
+.td-foto img { position: relative; max-width: calc(100% - 2.4rem); max-height: calc(100% - 2.4rem); width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 8px 24px rgba(10, 22, 128, .18); }
+.td-foto .td-arka { display: none; }
+.td-harf { color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(3.5rem, 10vw, 6rem); letter-spacing: .05em; }
+.td-govde { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.5rem; margin: 1.5rem 0 2.5rem; align-items: start; }
+.td-kart { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 28px rgba(10, 22, 128, .08); }
+.td-kart h1 { margin: 0 0 .8rem; font-size: clamp(1.4rem, 3.5vw, 2rem); }
+.td-kart h2 { margin: 0 0 .8rem; font-size: 1.15rem; }
+.td-kart p { margin: 0; line-height: 1.6; }
+.td-aciklama { white-space: pre-line; overflow-wrap: anywhere; }
+.td-kart .btn { margin-top: 1rem; width: 100%; text-align: center; }
+@media (max-width: 860px) { .td-govde { grid-template-columns: minmax(0, 1fr); } }
+.td-aciklama { margin-bottom: 0; }
+.td-iletisim { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.td-iletisim h2 { margin: 0 0 .6rem; font-size: 1rem; }
+.td-iletisim ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.td-iletisim li { display: flex; gap: .8rem; align-items: baseline; flex-wrap: wrap; overflow-wrap: anywhere; }
+.td-iletisim li span { min-width: 88px; font-size: .8rem; font-weight: 600; color: var(--navy); background: var(--cream); border-radius: 999px; padding: .1rem .6rem; text-align: center; }
+.td-iletisim a { color: var(--navy); }

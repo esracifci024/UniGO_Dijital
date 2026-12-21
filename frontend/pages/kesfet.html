@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keşfet – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/kesfet.css">
+</head>
+<body class="kesfet-sayfa">
+  <header id="nav"></header>
+
+  <main class="kesfet" id="kesfet">
+    <div id="harita" aria-label="İzmir etkinlik haritası"></div>
+
+    <section class="kf-panel" aria-label="Harita filtreleri">
+      <span class="kf-leke a"></span><span class="kf-leke b"></span><span class="kf-leke c"></span><span class="kf-leke d"></span>
+      <h1>Keşfet</h1>
+      <p class="kf-alt"><span id="kf-sayi">0</span> etkinlik haritada</p>
+      <label>Kategori
+        <select id="kf-kategori" autocomplete="off"><option value="">Tümü</option></select>
+      </label>
+      <label>Tarih
+        <select id="kf-tarih" autocomplete="off">
+          <option value="">Tümü</option>
+          <option value="bugun">Bugün</option>
+          <option value="hafta">Bu hafta</option>
+          <option value="ay">Bu ay</option>
+        </select>
+      </label>
+      <button type="button" class="kf-temizle" id="kf-temizle">Filtreleri temizle</button>
+    </section>
+
+    <div class="kf-lejant" aria-label="İşaretçi renkleri">
+      <span class="kf-kayitli-lej"><i></i>Kayıtlı olduğun</span>
+      <span><i style="background:#F1B94C"></i>Devam eden</span>
+      <span><i style="background:#FB2943"></i>Yaklaşan</span>
+    </div>
+
+    <div class="kf-hata" id="kf-hata" hidden>Harita yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</div>
+    <div class="kf-bos" id="kf-bos" hidden>Bu filtreyle eşleşen etkinlik yok.</div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/student-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/aurora.js"></script>
+  <script src="../js/kesfet.js"></script>
+  <script>renderNav('kesfet');</script>
+</body>
+</html>

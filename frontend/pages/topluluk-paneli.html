@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topluluk Paneli – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/panel.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="panel">
+    <section class="panel-ust hero-inner">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <h1 id="topluluk-adi">Topluluk Paneli</h1>
+      <p>Profilinizi ve etkinliklerinizi buradan yönetin. Eklediğiniz etkinlikler hemen yayına girer.</p>
+    </section>
+
+    <div class="panel-govde">
+      <section class="panel-kart" aria-labelledby="etkinlik-baslik">
+        <div class="panel-baslik">
+          <h2 id="etkinlik-baslik">Etkinliklerim</h2>
+          <button class="btn accent" type="button" id="yeni">+ Yeni etkinlik</button>
+        </div>
+        <div id="etkinlikler"><p class="meta">Yükleniyor…</p></div>
+      </section>
+
+      <form class="panel-kart" id="profil" novalidate aria-labelledby="profil-baslik">
+        <h2 id="profil-baslik">Topluluk profili</h2>
+        <p class="alert error" role="alert" hidden></p>
+        <div class="field"><label for="p-ad">Topluluk adı</label>
+          <input class="input" id="p-ad" name="ad" maxlength="120"></div>
+        <div class="field"><label for="p-aciklama">Açıklama</label>
+          <textarea class="input" id="p-aciklama" name="aciklama" rows="5" maxlength="1000"></textarea></div>
+        <div class="field"><label for="p-basvuru">Üyelik / başvuru bağlantısı</label>
+          <input class="input" id="p-basvuru" name="basvuru_url" type="url" placeholder="https://" maxlength="500" aria-describedby="p-basvuru-ipucu">
+          <span class="hint" id="p-basvuru-ipucu">Öğrencilerin topluluğa katılmak için kullanacağı form. Boş bırakırsanız gösterilmez.</span></div>
+        <div class="field"><label for="p-gorsel">Topluluk fotoğrafı</label>
+          <div class="foto-onizleme" id="p-foto" hidden>
+            <img id="p-foto-img" alt="Topluluk fotoğrafı">
+            <button class="btn sm ghost" type="button" id="p-foto-kaldir">Fotoğrafı kaldır</button>
+          </div>
+          <input class="input" id="p-gorsel" name="gorsel" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="p-gorsel-ipucu">
+          <span class="hint" id="p-gorsel-ipucu">JPG, PNG veya WEBP, en fazla 3 MB. Fotoğraf yoksa baş harfler gösterilir.</span></div>
+        <button class="btn" type="submit" disabled>Profili kaydet</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/oturum.js"></script>
+  <script src="../js/etkinlik-formu.js"></script>
+  <script src="../js/topluluk-paneli.js"></script>
+</body>
+</html>

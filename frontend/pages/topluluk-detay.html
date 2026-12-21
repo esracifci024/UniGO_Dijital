@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topluluk – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/topluluklar.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="td">
+    <a class="td-geri" href="topluluklar.html">← Tüm topluluklar</a>
+
+    <div id="td-icerik" hidden>
+      <div class="td-foto" id="td-foto"></div>
+
+      <div class="td-govde">
+        <section class="td-kart">
+          <h1 id="td-ad"></h1>
+          <p class="td-aciklama" id="td-aciklama"></p>
+          <div class="td-iletisim" id="td-iletisim" hidden></div>
+        </section>
+        <aside class="td-kart">
+          <h2>Üyelik</h2>
+          <p id="td-uyelik-metin"></p>
+          <a class="btn accent" id="td-uyelik" target="_blank" rel="noopener noreferrer" hidden>Üyelik başvurusu</a>
+        </aside>
+      </div>
+
+      <section aria-labelledby="td-etkinlik-baslik">
+        <h2 id="td-etkinlik-baslik">Topluluğun etkinlikleri</h2>
+        <div class="grid" id="td-etkinlikler"></div>
+      </section>
+    </div>
+
+    <div class="empty" id="td-yok" role="status">Yükleniyor…</div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/communities-api.js"></script>
+  <script src="../js/gorsel.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/oturum.js"></script>
+  <script src="../js/topluluk-detay.js"></script>
+</body>
+</html>

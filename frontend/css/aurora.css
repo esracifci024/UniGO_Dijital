@@ -1,0 +1,47 @@
+/* Ortak görünüm: geniş/hizalı yerleşim, sulu boya paneli ve etkinlik kapakları (ana sayfa + öğrenci ana sayfası) */
+/* Giriş bölümü: koyu panel + hareketli ışık efekti */
+.hero { background: transparent !important; color: #fff !important; max-width: none; margin: 1.25rem 0 0 !important; padding: 0 var(--gutter, 1.5rem) !important; border: 0 !important; overflow: visible !important; }
+.hero-inner { position: relative; max-width: none !important; border-radius: 24px; overflow: hidden; isolation: isolate; padding: 4.5rem 3rem !important; background: #040A3D; }
+/* Sulu boya: yavaş akan, yumuşak kenarlı renk lekeleri */
+.section { max-width: none !important; padding-left: var(--gutter, 1.5rem) !important; padding-right: var(--gutter, 1.5rem) !important; }
+.h-scroll .card { flex: 1 0 270px !important; }
+.hero-inner .leke { position: absolute; z-index: -1; pointer-events: none; border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; filter: blur(55px); will-change: transform, border-radius; animation: leke-akis 13s ease-in-out infinite alternate; }
+.leke.l1 { width: 52%; height: 95%; left: -8%; top: -25%; background: rgba(36,71,214,.68); }
+.leke.l2 { width: 42%; height: 80%; right: -6%; top: -20%; background: rgba(93,132,232,.42); animation-duration: 16s; animation-delay: -3s; }
+.leke.l3 { width: 36%; height: 70%; right: 4%; bottom: -35%; background: rgba(241,185,76,.34); animation-duration: 15s; animation-delay: -3s; }
+.leke.l4 { width: 40%; height: 75%; left: 28%; bottom: -40%; background: rgba(43,127,192,.45); animation-duration: 18s; animation-delay: -8s; }
+@keyframes leke-akis {
+  0%   { transform: translate(0,0) rotate(0deg) scale(1); border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; }
+  50%  { transform: translate(38%,18%) rotate(80deg) scale(1.25); border-radius: 58% 42% 46% 54% / 44% 58% 42% 56%; }
+  100% { transform: translate(-30%,28%) rotate(-65deg) scale(.88); border-radius: 50% 50% 40% 60% / 60% 42% 58% 40%; }
+}
+.hero-inner::after, .card .cover::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--glow, 0); transition: opacity 1.2s ease;
+  background:
+    radial-gradient(720px circle at var(--mx3, 50%) var(--my3, 50%), rgba(241,185,76,.20), transparent 70%),
+    radial-gradient(640px circle at var(--mx2, 50%) var(--my2, 50%), rgba(43,127,192,.42), transparent 72%),
+    radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgba(34,72,222,.55), transparent 74%); }
+.card .cover::after { background:
+    radial-gradient(300px circle at var(--mx3, 50%) var(--my3, 50%), rgba(241,185,76,.20), transparent 70%),
+    radial-gradient(260px circle at var(--mx2, 50%) var(--my2, 50%), rgba(43,127,192,.42), transparent 72%),
+    radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(34,72,222,.55), transparent 74%); }
+/* Etkinlik kartları: aynı sulu boya yüzeyi */
+.card { transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(4,10,61,.18); }
+.card .cover { position: relative; isolation: isolate; overflow: hidden; color: #fff !important; background-color: #040A3D !important; background-size: 170% 170%; animation: kapak-akis 11s ease-in-out infinite alternate;
+  background-image: radial-gradient(60% 90% at 15% 20%, rgba(36,71,214,.75), transparent 70%), radial-gradient(55% 80% at 90% 10%, rgba(93,132,232,.40), transparent 70%), radial-gradient(50% 80% at 70% 105%, rgba(241,185,76,.26), transparent 70%); }
+.card:nth-child(4n+2) .cover { background-image: radial-gradient(60% 90% at 85% 25%, rgba(36,71,214,.75), transparent 70%), radial-gradient(55% 80% at 10% 100%, rgba(43,127,192,.45), transparent 70%), radial-gradient(45% 70% at 60% 0%, rgba(241,185,76,.22), transparent 70%); animation-delay: -3s; }
+.card:nth-child(4n+3) .cover { background-image: radial-gradient(60% 90% at 20% 90%, rgba(60,70,220,.70), transparent 70%), radial-gradient(55% 80% at 85% 15%, rgba(147,178,248,.32), transparent 70%), radial-gradient(45% 70% at 40% 0%, rgba(43,127,192,.34), transparent 70%); animation-delay: -6s; }
+.card:nth-child(4n) .cover { background-image: radial-gradient(60% 90% at 80% 80%, rgba(36,71,214,.72), transparent 70%), radial-gradient(55% 80% at 5% 15%, rgba(241,185,76,.24), transparent 70%), radial-gradient(50% 80% at 50% 105%, rgba(93,132,232,.38), transparent 70%); animation-delay: -9s; }
+@keyframes kapak-akis { from { background-position: 0% 0%, 100% 0%, 60% 100%; } to { background-position: 90% 80%, 10% 70%, 80% 10%; } }
+.hero-inner > *:not(.leke) { position: relative; z-index: 1; }
+.card .cover > * { position: relative; }
+.hero h1 { color: #fff !important; font-size: clamp(2.2rem, 5vw, 3.6rem) !important; line-height: 1.05; letter-spacing: -.02em; }
+.hero h1 .vurgu { background: #F1B94C; color: #0A1680; padding: 0 .25em; margin-left: -.05em; display: inline-block; border-radius: 4px; }
+.hero p { color: #DCE6FF !important; }
+.hero .row .btn.ghost { color: #fff !important; border-color: rgba(255,255,255,.55) !important; }
+.hero .btn.accent { background: #F1B94C !important; color: #0A1680 !important; }
+.hero-mark { filter: drop-shadow(0 18px 40px rgba(0,0,10,.35)); }
+@media (max-width: 720px) { .hero { margin-top: 1rem !important; } .hero-inner { padding: 2.5rem 1.25rem 3rem !important; } }
+@media (prefers-reduced-motion: reduce) { .leke, .card .cover { animation: none; } }
+.hero .row { flex-wrap: wrap; gap: .6rem; }
+

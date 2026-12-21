@@ -1,0 +1,117 @@
+/* UniGo Dijital – tasarım sistemi (UNI-51, UNI-52). Palet ve fontlar: proje dokümanı Bölüm 4 */
+:root {
+  --navy: #0A1680; --blue: #93B2F8; --cream: #FBEDB0; --gold: #F1B94C; --white: #FCFDFF; --red: #FB2943;
+  --text: #1E2554; --muted: #5C648F; --line: #D6E0FB;
+  --radius: 10px; --radius-lg: 14px;
+  --red-dark: #D41F36; /* üzerinde beyaz yazı olan kırmızı zeminler (5.2:1) */
+
+  /* Tasarım kuralları (UNI-50, docs/tasarim-rehberi.md) */
+  --font-head: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --fs-xs: .8rem;
+  --fs-sm: .9rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.6rem;
+  --fs-2xl: 2.25rem;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 6px rgba(10, 22, 128, .08);
+  --shadow-md: 0 8px 24px rgba(10, 22, 128, .14);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.5; }
+h1, h2, h3 { font-family: 'Poppins', sans-serif; color: var(--navy); margin: 0 0 .5rem; line-height: 1.25; }
+h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.15rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* Lacivert zeminlerde lacivert çerçeve görünmez; menü ve koyu panellerde altın kullanılır */
+.nav :focus-visible, .hero-inner :focus-visible, .kf-panel :focus-visible, .pf-siradaki :focus-visible { outline-color: var(--gold); }
+
+/* Yerleşim */
+.page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.stack > * + * { margin-top: 1rem; }
+.meta { color: var(--muted); font-size: .9rem; }
+
+/* Üst menü (mobilde açılır menü) */
+.nav { position: relative; background: var(--navy); color: var(--white); display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: .75rem 1.5rem; }
+.nav .logo { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.4rem; text-decoration: none; }
+.nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex: 1; }
+.nav a.link { text-decoration: none; padding: .35rem 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+.nav a.link:hover, .nav a.link.active { border-bottom-color: var(--gold); }
+.nav-toggle { display: none; margin-left: auto; background: none; color: var(--white); font: inherit; border: 1px solid var(--blue); border-radius: 8px; padding: .35rem .8rem; cursor: pointer; }
+
+/* Butonlar */
+.btn { font: inherit; font-weight: 600; padding: .55rem 1.1rem; border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: var(--white); cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { filter: brightness(1.15); }
+.btn.accent { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.btn.ghost { background: transparent; color: var(--navy); }
+.btn.sm { padding: .3rem .75rem; font-size: .9rem; }
+.btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+
+/* Form elemanları */
+.field { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+.field label { font-weight: 600; font-size: .9rem; color: var(--navy); }
+.input { font: inherit; width: 100%; padding: .6rem .8rem; border: 1px solid var(--blue); border-radius: 8px; background: #fff; color: var(--text); }
+.input:focus-visible { border-color: var(--navy); }
+.field .hint { font-size: .85rem; color: var(--muted); }
+.field.error .input { border-color: var(--red); }
+.field.error .hint { color: #B3102B; }
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 1.5rem; }
+.filters label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: .25rem; }
+.filters select, .filters input { font: inherit; padding: .5rem .75rem; border: 1px solid var(--blue); border-radius: 8px; background: #fff; color: var(--text); min-width: 170px; }
+.filters .btn { align-self: flex-end; }
+
+/* Kart, etiket, uyarı */
+.card { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.card .cover { background: var(--blue); color: var(--navy); height: 110px; display: flex; align-items: flex-end; padding: .75rem 1rem; font-family: 'Poppins', sans-serif; font-weight: 600; }
+.card .body { padding: 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.badge { align-self: flex-start; font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; }
+.badge.yaklasan { background: var(--red-dark); color: #fff; }
+.badge.devam { background: var(--gold); color: var(--navy); }
+.badge.tamamlandi { background: var(--line); color: var(--text); }
+.chip { display: inline-block; padding: .2rem .7rem; border-radius: 999px; background: var(--cream); color: var(--navy); font-size: .85rem; }
+.alert { padding: .75rem 1rem; border-radius: var(--radius); border: 1px solid; }
+.alert.info { background: #EAF0FE; border-color: var(--blue); color: var(--navy); }
+.alert.warning { background: var(--cream); border-color: var(--gold); color: var(--navy); }
+.alert.error { background: #FFE8EB; border-color: var(--red); color: #7A0A1D; }
+.empty { padding: 2rem; border: 1px dashed var(--blue); border-radius: var(--radius-lg); color: var(--muted); text-align: center; grid-column: 1 / -1; }
+
+/* Responsive (UNI-52): 720px altı mobil */
+@media (max-width: 720px) {
+  h1 { font-size: 1.6rem; }
+  .page { padding: 1.25rem 1rem 3rem; }
+  .nav { padding: .75rem 1rem; gap: .75rem; }
+  .nav-toggle { display: block; }
+  .nav ul { display: none; flex-direction: column; gap: 0; width: 100%; }
+  .nav ul.open { display: flex; }
+  .nav a.link { display: block; padding: .7rem 0; border-bottom: 1px solid #2A36A0; }
+  .filters label, .filters select, .filters input, .filters .btn { width: 100%; }
+}
+
+/* Dosya seç düğmesi: tarayıcının gri varsayılanı yerine ortak düğme stili (UNI-60) */
+.input[type="file"] { padding: .4rem .5rem; cursor: pointer; }
+.input[type="file"]::file-selector-button { font: inherit; font-weight: 600; padding: .4rem .9rem; margin-right: .75rem; border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: var(--white); cursor: pointer; }
+.input[type="file"]:hover::file-selector-button { filter: brightness(1.15); }
+
+/* Etkinlik görselleri (UNI-71): sabit oranlı kapak + object-fit */
+.card .cover.has-img { height: 150px; animation: none; }
+.card .cover.has-img::after { display: none; }
+.card .cover .cover-img { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.card .cover.has-img > span { background: rgba(4,10,61,.65); color: #fff; padding: .15rem .65rem; border-radius: 999px; font-size: .85rem; }
+.ed-hero > .ed-hero-img { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2 !important; filter: brightness(.5); }
+
+/* Alt bilgi şeridi (tüm sayfalar) */
+.footer { margin-top: 4rem; background: var(--navy); color: #93B2F8; padding: 1.75rem var(--gutter, 2rem); font-size: .9rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; text-align: left; }
+.footer .footer-logo { height: 32px; width: auto; display: block; }
+@media (max-width: 640px) { .footer { flex-direction: column; justify-content: center; text-align: center; } }

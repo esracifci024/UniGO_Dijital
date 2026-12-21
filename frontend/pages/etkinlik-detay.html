@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etkinlik – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/etkinlik-detay.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="ed">
+    <a class="ed-geri" id="ed-geri" href="etkinlikler.html">← Etkinliklere dön</a>
+
+    <section class="ed-hero hero-inner" id="ed-hero" hidden>
+      <img class="ed-hero-img" id="ed-hero-img" alt="">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <span class="ed-etiket" id="ed-kategori"></span> <span class="ed-etiket ed-kayitli-rozet" id="ed-rozet" hidden>Kayıtlısın ✓</span>
+      <h1 id="ed-baslik"></h1>
+      <p class="ed-topluluk" id="ed-topluluk"></p>
+    </section>
+
+    <section class="ed-govde" id="ed-govde" hidden>
+      <div class="ed-bilgi">
+        <h2>Etkinlik bilgileri</h2>
+        <dl>
+          <dt>Tarih ve saat</dt><dd id="ed-tarih"></dd>
+          <dt>Konum</dt><dd id="ed-konum"></dd>
+          <dt>Durum</dt><dd id="ed-durum"></dd>
+          <dt>Düzenleyen</dt><dd id="ed-duzenleyen"></dd>
+        </dl>
+        <p class="ed-aciklama" id="ed-aciklama"></p>
+        <a class="ed-harita-link" id="ed-harita" href="kesfet.html">Haritada göster</a>
+      </div>
+
+      <aside class="ed-basvuru">
+        <h2>Başvuru</h2>
+        <p id="ed-basvuru-metin"></p>
+        <button type="button" class="btn accent ed-btn" id="ed-btn"></button>
+        <button type="button" class="ed-iptal" id="ed-iptal" hidden>Başvuruyu iptal et</button>
+        <p class="ed-not" id="ed-not" role="status"></p>
+
+        <div class="ed-takvim" id="ed-takvim" hidden>
+          <button type="button" class="btn ed-btn ed-takvim-btn" id="ed-takvim-btn" aria-pressed="false">Takvime kaydet</button>
+          <button type="button" class="ed-iptal" id="ed-takvim-kaldir" hidden>Takvimden kaldır</button>
+          <p class="ed-not" id="ed-takvim-not" role="status"></p>
+        </div>
+      </aside>
+    </section>
+
+    <p class="ed-yok" id="ed-yok" hidden>Etkinlik bulunamadı. <a href="etkinlikler.html">Tüm etkinliklere dön</a></p>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/gorsel.js"></script>
+  <script src="../js/student-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/aurora.js"></script>
+  <script src="../js/etkinlik-detay.js"></script>
+  <script>renderNav('etkinlikler');</script>
+</body>
+</html>

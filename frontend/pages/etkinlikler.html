@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etkinlikler – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .filters .ara { flex: 1 1 280px; }
+    .filters .ara input { width: 100%; }
+    .sayi { margin: -.5rem 0 1rem; }
+    .card .detay { margin-top: auto; padding-top: .5rem; font-weight: 600; color: var(--navy); text-decoration: none; }
+    .card .detay:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="page">
+    <h1>Etkinlikler</h1>
+    <p class="meta">Üniversitedeki tüm etkinlikleri tek yerde keşfedin.</p>
+
+    <div class="filters">
+      <label class="ara">Arama
+        <input type="search" id="f-ara" placeholder="Etkinlik, topluluk veya yer ara…" autocomplete="off">
+      </label>
+      <label>Kategori
+        <select id="f-kategori" autocomplete="off">
+          <option value="">Tümü</option>
+          <option value="Konferans">Konferans</option><option value="Seminer">Seminer</option><option value="Konser">Konser</option><option value="Atölye">Atölye</option><option value="Etkinlik">Etkinlik</option>
+        </select>
+      </label>
+      <label>Durum
+        <select id="f-durum" autocomplete="off">
+          <option value="">Tümü</option>
+          <option value="yaklaşan">Yaklaşan</option><option value="devam ediyor">Devam Ediyor</option><option value="tamamlandı">Tamamlandı</option>
+        </select>
+      </label>
+      <label>Bu tarihten sonra <input type="date" id="f-tarih"></label>
+      <button class="btn ghost" id="temizle" type="button">Filtreleri temizle</button>
+    </div>
+    <p class="meta sayi" id="sayi" aria-live="polite"></p>
+
+    <section id="liste" class="grid" aria-live="polite"></section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/gorsel.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    renderNav('etkinlikler');
+    const DURUM = { 'yaklaşan': ['Yaklaşan', 'yaklasan'], 'devam ediyor': ['Devam Ediyor', 'devam'], 'tamamlandı': ['Tamamlandı', 'tamamlandi'] };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const tarihYaz = iso => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+    // Arama: büyük/küçük harf, Türkçe karakter (ı/i, ş/s…) ve noktalama farkı gözetmez; her kelime bir yerde geçmeli.
+    const sade = s => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const cevir = s => (window.unigoCevir ? window.unigoCevir(s) : s);   // İngilizce modda "concert" gibi aramalar da bulsun
+    function eslesir(e, sorgu) {
+      const kelimeler = sade(sorgu).split(/\s+/).filter(Boolean);
+      if (!kelimeler.length) return true;
+      const saman = sade([e.baslik, e.topluluk, e.konum_adi, e.kategori, cevir(e.kategori), DURUM[e.durum][0], cevir(DURUM[e.durum][0])].join(' '));
+      return kelimeler.every(k => saman.includes(k));
+    }
+
+    const liste = document.getElementById('liste'), sayi = document.getElementById('sayi');
+    let gelenler = [], istekNo = 0;
+
+    // Filtreler backend'e sorulur; arama gelen listede yapılır, her harfte yeni istek gönderilmez.
+    async function yukle() {
+      const no = ++istekNo;
+      try {
+        const yanit = await apiGet('/events', {
+          kategori: document.getElementById('f-kategori').value,
+          durum: document.getElementById('f-durum').value,
+          tarih: document.getElementById('f-tarih').value
+        });
+        if (no !== istekNo) return;   // bu arada filtre değişti, eski yanıtı gösterme
+        // Önce devam eden ve yaklaşanlar, sonra tamamlananlar (en yenisi önce)
+        const bitti = e => e.durum === 'tamamlandı', zaman = e => new Date(e.baslangic).getTime();
+        gelenler = yanit.sort((a, b) => bitti(a) - bitti(b) || (bitti(a) ? zaman(b) - zaman(a) : zaman(a) - zaman(b)));
+        ciz();
+      } catch (err) {
+        if (no !== istekNo) return;
+        gelenler = null;
+        sayi.textContent = '';
+        liste.innerHTML = '<div class="empty">Etkinlikler yüklenemedi. Sayfayı yenileyip tekrar deneyin.</div>';
+      }
+    }
+
+    function ciz() {
+        if (!gelenler) return;
+        const sorgu = document.getElementById('f-ara').value.trim();
+        const events = gelenler.filter(e => eslesir(e, sorgu));
+        sayi.textContent = events.length + ' etkinlik';
+        if (!events.length) {
+          liste.innerHTML = '<div class="empty">' + (sorgu
+            ? 'Aramana uygun etkinlik bulunamadı. Başka bir kelime dene ya da filtreleri temizle.'
+            : 'Bu filtrelere uygun etkinlik yok. Filtreleri temizleyip tekrar deneyin.') + '</div>';
+          return;
+        }
+        liste.innerHTML = events.map(e => {
+          const [ad, sinif] = DURUM[e.durum];
+          return `<article class="card">
+            <div class="cover has-img">${gorselImg(e, 'cover-img')}<span>${esc(e.kategori)}</span></div>
+            <div class="body">
+              <span class="badge ${sinif}">${ad}</span>
+              <h3>${esc(e.baslik)}</h3>
+              <div class="meta">${tarihYaz(e.baslangic)}</div>
+              <div class="meta">${esc(e.konum_adi)}</div>
+              <div class="meta">${esc(e.topluluk)}</div>
+              <a class="detay" href="etkinlik-detay.html?id=${encodeURIComponent(e.id)}">Detay →</a>
+            </div>
+          </article>`;
+        }).join('');
+    }
+    ['f-kategori', 'f-durum', 'f-tarih'].forEach(id => document.getElementById(id).addEventListener('change', yukle));
+    document.getElementById('f-ara').addEventListener('input', ciz);
+    document.getElementById('temizle').addEventListener('click', () => {
+      ['f-ara', 'f-kategori', 'f-durum', 'f-tarih'].forEach(id => document.getElementById(id).value = '');
+      yukle();
+    });
+    yukle();
+  </script>
+</body>
+</html>

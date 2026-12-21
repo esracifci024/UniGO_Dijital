@@ -1,0 +1,80 @@
+/* Keşfet – etkinlik haritası (UNI-26). Harita üst menü hariç tüm alanı kaplar (doküman 5.3.6). */
+body.kesfet-sayfa { margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.kesfet { position: relative; flex: 1; min-height: 0; background: #E8EEFB; }
+#harita { position: absolute; inset: 0; background: #E8EEFB; font-family: 'Inter', sans-serif; }
+
+/* Harita altlığını UniGo tonlarına yaklaştır: hafif soğuk mavi ton */
+#harita .leaflet-tile-pane { filter: saturate(.55) hue-rotate(8deg) contrast(.95) brightness(1.03); }
+#harita::after { content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none; background: rgba(36, 71, 214, .06); mix-blend-mode: multiply; }
+.leaflet-control-attribution { font-size: 10px; }
+.leaflet-bar a { color: #0A1680; }
+
+/* Filtre paneli: ana sayfadaki gibi akan sulu boya lekeleri + fare takipçisi (aurora.js) */
+.kf-panel { position: absolute; z-index: 1000; top: 14px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 110px); padding: .7rem 1rem; border-radius: 20px; color: #fff; display: flex; align-items: flex-end; gap: .9rem;
+  overflow: hidden; isolation: isolate; background: #1F3DC8; border: 1px solid rgba(255,255,255,.28); box-shadow: 0 14px 34px rgba(2,6,40,.28); }
+.kf-panel > *:not(.kf-leke) { position: relative; z-index: 1; }
+.kf-leke { position: absolute; z-index: -1; pointer-events: none; border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; filter: blur(28px); will-change: transform, border-radius; animation: kf-akis 11s ease-in-out infinite alternate; }
+.kf-leke.a { width: 40%; height: 220%; left: -6%; top: -60%; background: rgba(8,20,130,.75); }
+.kf-leke.b { width: 34%; height: 200%; right: 6%; top: -50%; background: rgba(147,178,248,.7); animation-duration: 14s; animation-delay: -3s; }
+.kf-leke.c { width: 28%; height: 180%; right: -4%; bottom: -70%; background: rgba(241,185,76,.5); animation-duration: 13s; animation-delay: -6s; }
+.kf-leke.d { width: 30%; height: 180%; left: 34%; bottom: -80%; background: rgba(43,127,192,.65); animation-duration: 16s; animation-delay: -9s; }
+@keyframes kf-akis {
+  0%   { transform: translate(0,0) rotate(0deg) scale(1); border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; }
+  50%  { transform: translate(38%,14%) rotate(80deg) scale(1.2); border-radius: 58% 42% 46% 54% / 44% 58% 42% 56%; }
+  100% { transform: translate(-30%,22%) rotate(-65deg) scale(.9); border-radius: 50% 50% 40% 60% / 60% 42% 58% 40%; }
+}
+.kf-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--glow, 0); transition: opacity 1s ease;
+  background:
+    radial-gradient(240px circle at var(--mx3, 50%) var(--my3, 50%), rgba(241,185,76,.35), transparent 70%),
+    radial-gradient(220px circle at var(--mx2, 50%) var(--my2, 50%), rgba(147,178,248,.5), transparent 72%),
+    radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(8,20,130,.6), transparent 74%); }
+.kf-panel h1 { color: #fff; font-size: 1.1rem; margin: 0; align-self: center; }
+.kf-alt { margin: 0; align-self: center; color: #E3ECFF; font-size: .82rem; white-space: nowrap; padding-right: .9rem; border-right: 1px solid rgba(255,255,255,.3); }
+.kf-panel label { display: flex; flex-direction: column; gap: .15rem; font-size: .72rem; color: #E3ECFF; font-weight: 600; }
+.kf-panel select { font: inherit; font-size: .85rem; font-weight: 400; padding: .4rem .55rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.18); color: #fff; min-width: 120px; }
+.kf-panel select option { color: #0A1680; }
+.kf-temizle { font: inherit; font-size: .82rem; font-weight: 600; padding: .45rem .8rem; border-radius: 10px; border: 0; background: #F1B94C; color: #0A1680; cursor: pointer; white-space: nowrap; }
+.kf-temizle:hover { filter: brightness(.96); }
+
+/* Lejant */
+.kf-lejant { position: absolute; z-index: 1000; left: 16px; bottom: 28px; display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: .5rem .9rem; border-radius: 999px; background: rgba(255,255,255,.95); color: #0A1680; font-size: .8rem; font-weight: 600; box-shadow: 0 8px 24px rgba(2,6,40,.18); }
+.kf-lejant span { display: inline-flex; align-items: center; gap: .4rem; }
+.kf-lejant i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; background: #FB2943; }
+.kf-lejant .kf-kayitli-lej i { background: #0A1680; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #0A1680; }
+body:not(.kf-ogrenci) .kf-kayitli-lej { display: none; }
+
+.kf-hata, .kf-bos { position: absolute; z-index: 1000; left: 50%; top: 18px; transform: translateX(-50%); padding: .6rem 1.1rem; border-radius: 12px; background: #fff; color: #0A1680; font-weight: 600; box-shadow: 0 10px 30px rgba(2,6,40,.25); }
+.kf-hata { top: 50%; transform: translate(-50%, -50%); }
+
+/* İşaretçiler */
+.uk-isaret { background: none; border: 0; }
+.uk-isaret svg { display: block; filter: drop-shadow(0 4px 6px rgba(2,6,40,.35)); transition: transform .2s ease; transform-origin: 50% 100%; }
+.uk-isaret:hover svg { transform: scale(1.15); }
+.uk-isaret .uk-dalga { position: absolute; left: 50%; bottom: 0; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; border: 2px solid #F1B94C; animation: uk-dalga 2.2s ease-out infinite; }
+@keyframes uk-dalga { from { transform: scale(.4); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Kümeler */
+.uk-kume { background: none; }
+.uk-kume div { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #0A1680; color: #fff; font: 700 .95rem 'Poppins', sans-serif; border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(10,22,128,.25), 0 8px 18px rgba(2,6,40,.3); }
+
+/* Açılır kutu */
+.leaflet-popup-content-wrapper { border-radius: 16px; padding: 0; box-shadow: 0 16px 40px rgba(2,6,40,.3); }
+.leaflet-popup-content { margin: 0; width: 260px !important; }
+.uk-popup { padding: .95rem 1rem 1rem; }
+.uk-popup .uk-etiket { display: inline-block; font-size: .72rem; font-weight: 600; padding: .12rem .55rem; border-radius: 999px; background: #E6EEFF; color: #0A1680; }
+.uk-popup h3 { margin: .4rem 0 .25rem; font-size: 1.05rem; line-height: 1.25; color: #0A1680; font-family: 'Poppins', sans-serif; }
+.uk-popup p { margin: .12rem 0; font-size: .85rem; color: #4A5588; }
+.uk-popup .uk-kisa { color: #1D2557; margin-top: .45rem; }
+.uk-popup a.uk-detay { display: inline-block; margin-top: .65rem; padding: .4rem .9rem; border-radius: 10px; background: #F1B94C; color: #0A1680; font-weight: 600; font-size: .85rem; text-decoration: none; }
+.uk-popup a.uk-detay.uk-kayitli { background: #0A1680; color: #fff; }
+.uk-popup a.uk-detay:hover { filter: brightness(.96); }
+
+@media (max-width: 720px) {
+  .kf-panel { top: 10px; left: 10px; right: 10px; transform: none; max-width: none; flex-wrap: wrap; gap: .5rem; padding: .6rem .7rem; }
+  .kf-panel h1, .kf-alt { display: none; }
+  .kf-panel label { flex: 1 1 38%; }
+  .kf-panel select { min-width: 0; }
+  .kf-temizle { flex: 1 1 100%; }
+  .kf-lejant { left: 10px; right: 10px; bottom: 16px; border-radius: 14px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .uk-isaret .uk-dalga, .kf-leke { animation: none; } }

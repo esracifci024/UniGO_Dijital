@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/profil.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="pf">
+    <section class="pf-hero hero-inner" id="pf-hero">
+      <span class="pf-kapak" id="pf-kapak"></span>
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <button type="button" class="pf-avatar" id="pf-avatar" aria-label="Profil fotoğrafını değiştir" title="Profil fotoğrafını değiştir">
+        <span id="pf-avatar-ic"></span><i class="pf-kamera" aria-hidden="true">📷</i>
+      </button>
+      <div class="pf-baslik">
+        <h1 id="pf-ad"></h1>
+        <p id="pf-alt"></p>
+        <p class="pf-bio" id="pf-bio-goster"></p>
+      </div>
+      <div class="pf-hero-btn">
+        <button type="button" id="pf-kapak-btn">🖼 Kapak fotoğrafı</button>
+        <button type="button" id="pf-kapak-sil" hidden>Kapağı kaldır</button>
+        <button type="button" id="pf-avatar-sil" hidden>Fotoğrafı kaldır</button>
+      </div>
+      <input type="file" id="pf-dosya-avatar" accept="image/*" hidden>
+      <input type="file" id="pf-dosya-kapak" accept="image/*" hidden>
+    </section>
+    <p class="pf-hata" id="pf-hata" role="alert" hidden></p>
+
+    <section class="pf-istatistik" id="pf-istatistik" aria-label="Özet"></section>
+
+    <div class="pf-govde">
+      <form class="pf-kart" id="pf-form" novalidate>
+        <h2>Bilgilerim</h2>
+        <label>Adın
+          <input type="text" id="pf-ad-giris" maxlength="30" autocomplete="off">
+        </label>
+        <label>Hakkımda <small id="pf-sayac"></small>
+          <textarea id="pf-bio" rows="3" maxlength="160" placeholder="Kendini birkaç cümleyle tanıt"></textarea>
+        </label>
+        <label>Bölüm
+          <select id="pf-bolum"></select>
+        </label>
+        <label>Sınıf
+          <select id="pf-sinif">
+            <option value="Hazırlık">Hazırlık</option><option value="1">1. sınıf</option><option value="2">2. sınıf</option>
+            <option value="3">3. sınıf</option><option value="4">4. sınıf</option><option value="5">5. sınıf</option>
+            <option value="6">6. sınıf</option><option value="Yüksek Lisans">Yüksek Lisans</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>İlgi alanlarım <small>(önerileri bunlara göre hazırlıyoruz)</small></legend>
+          <div class="pf-ilgi" id="pf-ilgi"></div>
+        </fieldset>
+        <div class="pf-aksiyon">
+          <button type="submit" class="btn accent" id="pf-kaydet">Kaydet</button>
+          <span class="pf-not" id="pf-not" role="status"></span>
+        </div>
+      </form>
+
+      <aside class="pf-yan">
+        <section class="pf-kart pf-siradaki" id="pf-siradaki" hidden></section>
+        <section class="pf-kart" id="pf-topluluk">
+          <h2>Topluluklarım</h2>
+          <ul class="pf-liste" id="pf-uyelik"></ul>
+          <h3>Bekleyen başvurular</h3>
+          <ul class="pf-liste" id="pf-bekleyen"></ul>
+          <a class="pf-link" href="topluluklar.html">Yeni topluluk keşfet →</a>
+        </section>
+        <section class="pf-kart">
+          <h2>Kayıtlı etkinliklerim</h2>
+          <ul class="pf-liste" id="pf-etkinlik"></ul>
+          <a class="pf-link" href="takvim.html">Takvimde gör →</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/student-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/oturum.js"></script>
+  <script src="../js/aurora.js"></script>
+  <script src="../js/profil.js"></script>
+  <script>renderNav('profil');</script>
+</body>
+</html>

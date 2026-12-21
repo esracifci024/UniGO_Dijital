@@ -1,0 +1,64 @@
+/* Öğrenci profili (UNI-25) */
+.pf { padding: 1.2rem var(--gutter, 2rem) 3rem; }
+.pf-hero.hero-inner { padding: 2.4rem 2.2rem !important; display: flex; align-items: center; gap: 1.4rem; }
+.pf-avatar { flex: none; position: relative; width: 96px; height: 96px; border-radius: 50%; background: #F1B94C; color: #0A1680; display: grid; place-items: center; font: 700 2.1rem 'Poppins', sans-serif; border: 3px solid rgba(255,255,255,.7); cursor: pointer; padding: 0; overflow: visible; }
+.pf-avatar > span { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+.pf-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pf-kamera { position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px; border-radius: 50%; background: #0A1680; border: 2px solid #fff; display: grid; place-items: center; font-style: normal; font-size: .85rem; }
+.pf-avatar:hover .pf-kamera { background: #2447D6; }
+.pf-hero.hero-inner > .pf-kapak { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; }
+.pf-hero.has-kapak .leke { opacity: .3; }
+.pf-hero.hero-inner { position: relative; min-height: 190px; }
+.pf-hero.hero-inner > .pf-hero-btn { position: absolute; top: 1rem; right: 1rem; display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+.pf-hero-btn button { font: inherit; font-size: .82rem; font-weight: 600; padding: .45rem .85rem; border-radius: 999px; cursor: pointer; border: 1px solid rgba(255,255,255,.45); background: rgba(4,10,61,.45); color: #fff; backdrop-filter: blur(6px); }
+.pf-hero-btn button:hover { background: rgba(4,10,61,.7); }
+.pf-bio { margin: .5rem 0 0 !important; max-width: 560px; color: #fff !important; }
+.pf-bio:empty { display: none; }
+.pf-hata { margin: .8rem 0 0; padding: .6rem 1rem; border-radius: 12px; background: #FFE9EC; color: #B0132A; font-weight: 600; }
+.pf-istatistik { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.pf-stat { padding: 1.1rem 1.3rem; border-radius: 18px; background: #fff; border: 1px solid rgba(10,22,128,.12); box-shadow: 0 8px 22px rgba(10,22,128,.06); display: flex; align-items: center; gap: .9rem; }
+.pf-stat .ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.3rem; background: #E6EEFF; }
+.pf-stat:nth-child(2) .ic { background: #FBEDB0; } .pf-stat:nth-child(3) .ic { background: #FFE0E4; } .pf-stat:nth-child(4) .ic { background: #DDF5E6; }
+.pf-stat b { display: block; font: 700 1.6rem 'Poppins', sans-serif; color: #0A1680; line-height: 1.1; }
+.pf-stat span { color: #4A5588; font-size: .85rem; }
+.pf-kart input[type="text"], .pf-kart textarea { font: inherit; font-weight: 400; padding: .6rem .7rem; border-radius: 10px; border: 1px solid rgba(10,22,128,.25); background: #F4F7FF; color: #0A1680; resize: vertical; }
+.pf-kart label small { font-weight: 400; color: #4A5588; margin-left: .3rem; }
+.pf-kart.pf-siradaki { background: linear-gradient(135deg, #0A1680, #2447D6); color: #fff; border: 0; }
+.pf-kart.pf-siradaki h2 { color: #fff; margin-bottom: .5rem; }
+.pf-siradaki b { display: block; font: 700 1.15rem 'Poppins', sans-serif; margin-bottom: .2rem; }
+.pf-siradaki p { margin: 0 0 .8rem; color: #D2DFFC; font-size: .9rem; }
+.pf-siradaki .gun { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: #F1B94C; color: #0A1680; font-weight: 700; font-size: .85rem; }
+.pf-siradaki a { color: #fff; font-weight: 600; margin-left: .8rem; }
+@media (max-width: 560px) { .pf-hero.hero-inner { flex-wrap: wrap; padding-top: 4rem !important; } .pf-hero.hero-inner > .pf-hero-btn { left: 1rem; justify-content: flex-start; } }
+
+.pf-hero h1 { color: #fff; margin: 0 0 .25rem; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.pf-hero p { margin: 0; color: #D2DFFC; }
+.pf-govde { display: grid; grid-template-columns: 1fr 400px; gap: 1.5rem; margin-top: 1.5rem; align-items: stretch; }
+.pf-yan { display: flex; flex-direction: column; gap: 1.5rem; }
+.pf-yan > .pf-kart { flex: 1 1 auto; }
+#pf-form { display: flex; flex-direction: column; }
+#pf-form .pf-aksiyon { margin-top: auto; }
+.pf-kart { background: #fff; border: 1px solid rgba(10,22,128,.12); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 28px rgba(10,22,128,.08); }
+.pf-kart h2 { margin: 0 0 1rem; color: #0A1680; font-size: 1.15rem; }
+.pf-kart h3 { margin: 1.1rem 0 .5rem; color: #4A5588; font-size: .9rem; }
+.pf-kart label { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; color: #4A5588; font-weight: 600; font-size: .88rem; }
+.pf-kart select { font: inherit; font-weight: 400; padding: .6rem .7rem; border-radius: 10px; border: 1px solid rgba(10,22,128,.25); background: #F4F7FF; color: #0A1680; }
+.pf-kart fieldset { border: 0; padding: 0; margin: 0 0 1.2rem; }
+.pf-kart legend { padding: 0; margin-bottom: .6rem; color: #4A5588; font-weight: 600; font-size: .88rem; }
+.pf-kart legend small { font-weight: 400; }
+.pf-ilgi { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pf-ilgi button { font: inherit; font-size: .88rem; font-weight: 600; padding: .45rem .95rem; border-radius: 999px; cursor: pointer; border: 1px solid rgba(10,22,128,.25); background: #fff; color: #0A1680; }
+.pf-ilgi button:hover { background: #EEF3FF; }
+.pf-ilgi button[aria-pressed="true"] { background: #0A1680; color: #fff; border-color: #0A1680; }
+.pf-aksiyon { display: flex; align-items: center; gap: 1rem; }
+.pf-aksiyon .btn { background: #F1B94C; color: #0A1680; border: 0; border-radius: 12px; font-weight: 600; padding: .7rem 1.6rem; cursor: pointer; font-size: 1rem; }
+.pf-not { color: #0A1680; font-weight: 600; font-size: .9rem; }
+.pf-liste { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .5rem; }
+.pf-liste li { padding: .6rem .8rem; border-radius: 12px; background: #F4F7FF; color: #0A1680; font-weight: 600; font-size: .92rem; }
+.pf-liste li small { display: block; font-weight: 400; color: #4A5588; }
+.pf-liste li a { color: inherit; text-decoration: none; display: block; }
+.pf-liste li.bos { background: none; color: #4A5588; font-weight: 400; padding-left: 0; }
+.pf-link { display: inline-block; margin-top: .4rem; color: #0A1680; font-weight: 600; text-decoration: none; }
+.pf-link:hover { text-decoration: underline; }
+@media (max-width: 960px) { .pf-govde { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .pf-hero.hero-inner { padding: 4rem 1.2rem 1.6rem !important; } .pf-avatar { width: 64px; height: 64px; font-size: 1.4rem; } }

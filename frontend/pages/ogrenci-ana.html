@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Sayfa – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/ziyaretci.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/ogrenci.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <div>
+        <h1 id="karsilama">Merhaba!</h1>
+        <p id="karsilama-alt">Bugün kampüste neler olduğuna bak.</p>
+        <div class="row">
+          <a class="btn accent" href="etkinlikler.html">Etkinlikleri keşfet</a>
+          <a class="btn ghost" href="topluluklar.html">Topluluklara göz at</a>
+        </div>
+        <div class="stat-row" id="istatistik" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section bolum" id="topluluk-bolum" aria-labelledby="kayan-baslik">
+      <div class="bolum-bas"><h2 id="kayan-baslik">Üyesi olduğun topluluklardan</h2><a href="topluluklar.html">Tüm topluluklar</a></div>
+      <div class="uye-serit" id="uye-serit" aria-label="Üyeliklerin"></div>
+      <div class="kayan" id="kayan">
+        <div class="kayan-yol" id="kayan-yol" tabindex="0" aria-label="Üyesi olduğun toplulukların etkinlikleri"></div>
+        <div class="kayan-kontrol" id="kayan-kontrol" hidden>
+          <button type="button" id="onceki" aria-label="Önceki">‹</button>
+          <div class="noktalar" id="noktalar"></div>
+          <button type="button" id="sonraki" aria-label="Sonraki">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bolum" aria-labelledby="oneri-baslik">
+      <div class="bolum-bas"><h2 id="oneri-baslik">Sana önerilenler</h2><a href="etkinlikler.html">Tüm etkinlikler</a></div>
+      <div class="oneri-izgara" id="oneriler" aria-live="polite"></div>
+    </section>
+
+    <section class="section bolum iki-sutun" aria-label="Yaklaşan etkinlikler ve duyurular">
+      <div>
+        <div class="bolum-bas"><h2>Yaklaşan etkinlikler</h2><a href="takvim.html">Takvimim</a></div>
+        <div class="liste-kutu" id="yaklasan"></div>
+      </div>
+      <div id="duyuru-bolum">
+        <div class="bolum-bas"><h2>Topluluk duyuruları</h2></div>
+        <div class="liste-kutu" id="duyurular"></div>
+      </div>
+    </section>
+
+    <section class="section bolum" aria-labelledby="deu-baslik" id="deu-bolum">
+      <div class="bolum-bas"><h2 id="deu-baslik">Dokuz Eylül'de Etkinlikler ve Duyurular</h2></div>
+      <div class="dy-filtre" id="deu-filtre" role="group" aria-label="Kategoriye göre filtrele" hidden></div>
+      <div class="dy-liste" id="deu-duyurular" aria-live="polite"><div class="empty">Yükleniyor…</div></div>
+      <div class="dy-alt"><button class="btn ghost" type="button" id="deu-daha" hidden>Daha fazla göster</button></div>
+    </section>
+  </main>
+
+  <footer class="footer"><img class="footer-logo" src="../assets/logo/footer-logo.svg" alt="UniGo"><span>© 2026 UniGo Dijital · Kampüsteki tüm etkinlikler tek yerde</span></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/gorsel.js"></script>
+  <script src="../js/student-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/aurora.js"></script>
+  <script src="../js/deu-duyurular.js"></script>
+  <script>
+    // Öğrenci ana sayfası (UNI-25): yalnızca giriş yapmış öğrenciye açılır.
+    // Yalnızca giriş yapmış öğrenci görür; diğerleri ana sayfaya yönlendirilir.
+    const GIRISLI = girisYapildiMi();
+    if (!GIRISLI) location.replace('../index.html');
+    renderNav('ana');
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const ay = iso => new Date(iso).toLocaleString('tr-TR', { month: 'short' }).replace('.', '');
+    const gun = iso => new Date(iso).getDate();
+    const tarihYaz = iso => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    const bas = ad => ad.split(' ').filter(Boolean).slice(0, 2).map(k => k[0].toLocaleUpperCase('tr-TR')).join('');
+    const yakinMi = iso => { const f = new Date(iso).getTime() - Date.now(); return f > -36e5 && f < 3 * 864e5; };
+    const kalan = iso => { const g = Math.ceil((new Date(iso) - Date.now()) / 864e5); return g <= 0 ? 'Bugün' : g === 1 ? 'Yarın' : g + ' gün sonra'; };
+    const bos = m => `<div class="empty">${m}</div>`;
+
+    function kayanKur(etkinlikler) {
+      const yol = document.getElementById('kayan-yol'), kontrol = document.getElementById('kayan-kontrol'), nok = document.getElementById('noktalar');
+      if (!etkinlikler.length) { yol.innerHTML = bos('Üyesi olduğun toplulukların yaklaşan etkinliği yok. Topluluklara göz atıp üyelik başvurusu yapabilirsin.'); return; }
+      yol.innerHTML = etkinlikler.map(e => `<a class="slayt" href="etkinlikler.html">
+          <div class="uye-ust"><span class="yuvarlak" aria-hidden="true">${esc(bas(e.topluluk))}</span>
+            <div><b>${esc(e.topluluk)}</b><small class="uye-rozet">✓ Üyesin</small></div>
+            <span class="gun-chip">${kalan(e.baslangic)}</span></div>
+          <div class="slayt-alt"><span class="etiket">${esc(e.kategori)}</span>
+            <h3>${esc(e.baslik)}</h3>
+            <span class="alt">${tarihYaz(e.baslangic)} · ${esc(e.konum_adi)}</span></div></a>`).join('');
+      const slaytlar = [...yol.children];
+      const gorunen = () => Math.max(1, Math.round(yol.clientWidth / (slaytlar[0].offsetWidth + 20)));
+      const sayfaSayisi = () => Math.max(1, slaytlar.length - gorunen() + 1);
+      let idx = 0, duraklat = false;
+      function noktalar() {
+        nok.innerHTML = Array.from({ length: sayfaSayisi() }, (_, i) => `<button type="button" class="nokta ${i === idx ? 'aktif' : ''}" aria-label="${i + 1}. kart"></button>`).join('');
+        [...nok.children].forEach((b, i) => b.onclick = () => git(i));
+        kontrol.hidden = sayfaSayisi() <= 1;
+      }
+      function git(i) {
+        const n = sayfaSayisi(); idx = (i + n) % n;
+        yol.scrollTo({ left: slaytlar[idx].offsetLeft - slaytlar[0].offsetLeft, behavior: 'smooth' });
+        [...nok.children].forEach((b, k) => b.classList.toggle('aktif', k === idx));
+      }
+      document.getElementById('onceki').onclick = () => git(idx - 1);
+      document.getElementById('sonraki').onclick = () => git(idx + 1);
+      ['mouseenter', 'focusin', 'touchstart'].forEach(o => yol.addEventListener(o, () => duraklat = true, { passive: true }));
+      ['mouseleave', 'focusout'].forEach(o => yol.addEventListener(o, () => duraklat = false));
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+        setInterval(() => { if (!duraklat && !document.hidden && sayfaSayisi() > 1) git(idx + 1); }, 4500);
+      window.addEventListener('resize', noktalar);
+      noktalar();
+    }
+
+    (async function () {
+      if (!GIRISLI) return;
+      try {
+        const v = await ogrenciAnaVeri();
+        document.getElementById('karsilama').textContent = 'Merhaba, ' + v.ogrenci.ad + '!';
+        document.getElementById('karsilama-alt').textContent = v.buHafta
+          ? 'Bu hafta kampüste ' + v.buHafta + ' etkinlik var. Topluluklarının ve ilgi alanlarının öne çıkanları aşağıda.'
+          : 'Bu hafta yaklaşan etkinlik görünmüyor. İlgi alanlarına göre önerilere göz atabilirsin.';
+        document.getElementById('istatistik').innerHTML =
+          (USE_MOCK || v.ogrenci.uyelikler.length ? `<span class="stat"><b>${v.ogrenci.uyelikler.length}</b>üye olduğun topluluk</span>` : '') +   // gerçek veride üyelik henüz yok
+          (v.ogrenci.bekleyen.length ? `<span class="stat"><b>${v.ogrenci.bekleyen.length}</b>bekleyen başvuru</span>` : '') +
+          `<span class="stat"><b>${v.ogrenci.kayitli.length}</b>kayıtlı etkinlik</span>`;
+
+        document.getElementById('uye-serit').innerHTML =
+          v.ogrenci.uyelikler.map(t => `<a class="uye-chip" href="topluluklar.html"><span class="yuvarlak" aria-hidden="true">${esc(bas(t))}</span>${esc(t)}<small class="uye-rozet">✓ Üye</small></a>`).join('') +
+          v.ogrenci.bekleyen.map(t => `<a class="uye-chip bekliyor" href="topluluklar.html"><span class="yuvarlak" aria-hidden="true">${esc(bas(t))}</span>${esc(t)}<small>Başvuru beklemede</small></a>`).join('');
+        // Gerçek veride üyelik ve topluluk duyurusu henüz yok: boş bölümler gizlenir.
+        document.getElementById('topluluk-bolum').hidden = !USE_MOCK && !v.ogrenci.uyelikler.length && !v.ogrenci.bekleyen.length;
+        document.getElementById('duyuru-bolum').hidden = !USE_MOCK && !v.duyurular.length;
+        kayanKur(v.toplulukEtkinlikleri);
+
+        document.getElementById('oneriler').innerHTML = v.onerilen.length ? v.onerilen.map(e => `<a class="card" href="etkinlikler.html">
+            <div class="cover has-img">${gorselImg(e, 'cover-img')}<span>${esc(e.kategori)}</span></div>
+            <div class="body"><span class="neden">İlgi alanın: ${esc(e.neden)}</span><h3>${esc(e.baslik)}</h3>
+            <div class="meta">${esc(e.konum_adi)}</div><div class="meta">${tarihYaz(e.baslangic)}</div></div></a>`).join('')
+          : bos('Henüz öneri yok. Profilinden ilgi alanlarını ekleyince burada görünür.');
+
+        document.getElementById('yaklasan').innerHTML = v.yaklasan.length ? v.yaklasan.slice(0, 5).map(e => `<a class="satir" href="etkinlikler.html">
+            <div class="tarih-kutu"><b>${gun(e.baslangic)}</b><span>${ay(e.baslangic)}</span></div>
+            <div><h3>${esc(e.baslik)}</h3><div class="meta">${esc(e.konum_adi)}</div></div>
+            ${e.durum === 'devam ediyor' ? '<span class="hatirlat">Şimdi</span>' : (yakinMi(e.baslangic) ? '<span class="hatirlat">Yaklaşıyor</span>' : '')}</a>`).join('')
+          : bos('Yaklaşan etkinlik yok.');
+
+        document.getElementById('duyurular').innerHTML = v.duyurular.length ? v.duyurular.map(d => `<div class="satir duyuru">
+            <div class="logo-yuvarlak" aria-hidden="true">${esc(bas(d.topluluk))}</div>
+            <div><h3>${esc(d.topluluk)}</h3><div class="meta">${tarihYaz(d.tarih)}</div><p>${esc(d.baslik)}</p></div></div>`).join('')
+          : bos('Üyesi olduğun topluluklardan henüz duyuru yok.');
+      } catch (err) {
+        document.getElementById('kayan-yol').innerHTML = bos('Sayfa yüklenemedi. Yenileyip tekrar dene.');
+      }
+    })();
+  </script>
+</body>
+</html>

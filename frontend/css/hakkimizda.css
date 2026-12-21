@@ -1,0 +1,17 @@
+/* Hakkımızda sayfası. İki dilli metinler: <span lang="tr"> ve <span lang="en">; görünen dil <html lang> ile seçilir (js/i18n.js ayarlar). */
+html[lang="en"] span[lang="tr"], html:not([lang="en"]) span[lang="en"] { display: none; }
+
+.hk-iki { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.hk-kart { border-radius: 18px; padding: 1.6rem 1.5rem; border: 1px solid var(--line, #D6E0FB); background: #fff; }
+.hk-kart h3 { margin: 0 0 .5rem; }
+.hk-kart p { margin: 0; color: var(--text, #1E2554); line-height: 1.65; }
+.hk-cozum { background: #FFFBEA; }
+.hk-kimler { grid-template-columns: repeat(4, 1fr); }
+.hk-neler { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .hk-kimler, .hk-neler { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .hk-kimler, .hk-neler { grid-template-columns: 1fr; } }
+.hk-ekip { border-radius: 22px; padding: 2rem 1.75rem; background: #0A1680; color: #fff; }
+.hk-ekip h2 { color: #fff; margin-top: 0; }
+.hk-ekip p { margin: 0; max-width: 46rem; line-height: 1.7; color: #DCE6FF; }
+main > .section:last-child { padding-bottom: 3rem; }
+@media (max-width: 720px) { .hk-iki { grid-template-columns: 1fr; } }

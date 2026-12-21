@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKS Paneli – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/panel.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="panel">
+    <section class="panel-ust hero-inner">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <h1>SKS Paneli</h1>
+      <p>Topluluk başvurularını, etkinlikleri ve raporları buradan yönetin.</p>
+    </section>
+
+    <div class="gostergeler" id="gostergeler" aria-live="polite"></div>
+
+    <div class="sekmeler" role="tablist" aria-label="SKS paneli bölümleri">
+      <button type="button" role="tab" id="sekme-basvurular" aria-controls="basvurular"><span>Başvurular</span> <span class="sekme-sayi" id="basvuru-sayisi" hidden></span></button>
+      <button type="button" role="tab" id="sekme-topluluklar" aria-controls="topluluklar">Topluluklar</button>
+      <button type="button" role="tab" id="sekme-etkinlikler" aria-controls="etkinlikler">Etkinlikler</button>
+      <button type="button" role="tab" id="sekme-raporlar" aria-controls="raporlar">Raporlar</button>
+    </div>
+
+    <section class="panel-kart" id="basvurular" role="tabpanel" aria-labelledby="sekme-basvurular">
+      <h2>Onay bekleyen topluluklar</h2>
+      <div id="basvuru-liste"><p class="meta">Yükleniyor…</p></div>
+    </section>
+
+    <section class="panel-kart" id="topluluklar" role="tabpanel" aria-labelledby="sekme-topluluklar" hidden>
+      <h2>Tüm topluluklar</h2>
+      <div class="filters">
+        <label>Arama <input type="search" id="t-ara" placeholder="Topluluk adı veya e-posta" autocomplete="off"></label>
+        <label>Hesap durumu
+          <select id="t-durum" autocomplete="off">
+            <option value="">Tümü</option><option value="onaylandi">Onaylı</option><option value="bekliyor">Onay bekliyor</option><option value="reddedildi">Reddedildi</option>
+          </select></label>
+      </div>
+      <div id="topluluk-liste"></div>
+    </section>
+
+    <section class="panel-kart" id="etkinlikler" role="tabpanel" aria-labelledby="sekme-etkinlikler" hidden>
+      <h2>Tüm etkinlikler</h2>
+      <div class="filters">
+        <label>Arama <input type="search" id="e-ara" placeholder="Başlık veya konum" autocomplete="off"></label>
+        <label>Topluluk <select id="e-topluluk" autocomplete="off"><option value="">Tümü</option></select></label>
+        <label>Yayın durumu
+          <select id="e-yayin" autocomplete="off">
+            <option value="">Tümü</option><option value="onaylandi">Yayında</option><option value="reddedildi">Yayından kaldırıldı</option><option value="bekliyor">Onay bekliyor</option>
+          </select></label>
+        <label>Zaman
+          <select id="e-zaman" autocomplete="off">
+            <option value="">Tümü</option><option value="yaklaşan">Yaklaşan</option><option value="devam ediyor">Devam Ediyor</option><option value="tamamlandı">Tamamlandı</option>
+          </select></label>
+      </div>
+      <div id="etkinlik-liste"></div>
+    </section>
+
+    <section id="raporlar" role="tabpanel" aria-labelledby="sekme-raporlar" hidden>
+      <div class="panel-govde rapor-govde">
+        <div class="panel-kart">
+          <h2>Toplulukların faaliyeti</h2>
+          <p class="meta">Yaklaşan ya da son 90 gün içinde yapılmış etkinliği olan topluluklar aktif sayılır.</p>
+          <div class="tablo-kap" tabindex="0" role="region" aria-label="Toplulukların faaliyeti">
+            <table class="tablo">
+              <thead><tr><th scope="col">Topluluk</th><th scope="col" class="sayi">Yayındaki etkinlik</th><th scope="col" class="sayi">Yaklaşan</th><th scope="col">Son etkinlik</th><th scope="col">Faaliyet</th></tr></thead>
+              <tbody id="faaliyet"></tbody>
+            </table>
+          </div>
+          <button class="btn" type="button" id="faaliyet-indir" aria-label="Faaliyet raporunu CSV olarak indir">CSV indir</button>
+        </div>
+        <div class="stack">
+          <div class="panel-kart">
+            <h2>Kategoriye göre etkinlikler</h2>
+            <ul class="cubuklar" id="kategoriler"></ul>
+          </div>
+          <form class="panel-kart" id="rapor" novalidate aria-labelledby="rapor-baslik">
+            <h2 id="rapor-baslik">Etkinlik raporu indir</h2>
+            <p class="alert error" role="alert" hidden></p>
+            <div class="field"><label for="r-baslangic">Başlangıç tarihi (isteğe bağlı)</label>
+              <input class="input" id="r-baslangic" name="baslangic" type="date"></div>
+            <div class="field"><label for="r-bitis">Bitiş tarihi (isteğe bağlı)</label>
+              <input class="input" id="r-bitis" name="bitis" type="date"></div>
+            <div class="field"><label for="r-topluluk">Topluluk</label>
+              <select class="input" id="r-topluluk" name="topluluk_id"><option value="">Tümü</option></select></div>
+            <button class="btn" type="submit">CSV indir</button>
+            <p class="hint">Dosya Excel'de açılabilir.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="pencere" id="ret-pencere" aria-labelledby="ret-baslik">
+    <form id="ret" novalidate>
+      <h2 id="ret-baslik"></h2>
+      <p class="ret-ad" id="ret-ad"></p>
+      <p class="meta" id="ret-bilgi"></p>
+      <p class="alert error" role="alert" hidden></p>
+      <div class="field"><label for="ret-aciklama">Açıklama</label>
+        <textarea class="input" id="ret-aciklama" name="aciklama" maxlength="500"></textarea></div>
+      <div class="row">
+        <button class="btn tehlike" type="submit" id="ret-gonder"></button>
+        <button class="btn ghost" type="button" id="ret-vazgec">Vazgeç</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/oturum.js"></script>
+  <script src="../js/etkinlik-formu.js"></script>
+  <script src="../js/sks-paneli.js"></script>
+</body>
+</html>

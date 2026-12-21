@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehber – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/rehber.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="rh">
+    <section class="rh-hero hero-inner">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <h1>Rehber</h1>
+      <p>UniGo'yu kullanırken aklına takılanlar burada. Sorunu yaz, cevabı bul.</p>
+      <label class="rh-ara" for="rh-ara">
+        <input id="rh-ara" type="search" placeholder="Örn. başvuru, üyelik, harita" autocomplete="off">
+      </label>
+    </section>
+
+    <div class="rh-kat" id="rh-kat" role="tablist" aria-label="Konu başlıkları"></div>
+
+    <section class="rh-liste" id="rh-liste" aria-live="polite"></section>
+    <p class="rh-bos" id="rh-bos" hidden>Aramanla eşleşen bir soru bulamadık. Başka kelimelerle dene.</p>
+
+    <section class="rh-iletisim">
+      <h2>Cevabı bulamadın mı?</h2>
+      <p>Bize yaz, en kısa sürede dönelim.</p>
+      <a class="btn accent" href="mailto:destek@unigo.example">Destek ekibine yaz</a>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/student-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/aurora.js"></script>
+  <script src="../js/rehber.js"></script>
+  <script>renderNav('rehber');</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasarım Sistemi – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="page stack">
+    <h1>Tasarım sistemi</h1>
+    <p class="meta">Ortak bileşenler. Yeni sayfalar bu sınıfları kullanır.</p>
+
+    <h2>Renkler</h2>
+    <div class="row" id="renkler"></div>
+
+    <h2>Butonlar</h2>
+    <div class="row">
+      <button class="btn" type="button">Başvur</button>
+      <button class="btn accent" type="button">Etkinliğe katıl</button>
+      <button class="btn ghost" type="button">Filtreleri temizle</button>
+      <button class="btn sm" type="button">Küçük</button>
+      <button class="btn" type="button" disabled>Devre dışı</button>
+    </div>
+
+    <h2>Form alanları</h2>
+    <form onsubmit="return false" style="max-width:420px">
+      <div class="field"><label for="e1">Öğrenci e-posta adresi</label><input class="input" id="e1" type="email" placeholder="ad@ogr.deu.edu.tr"><span class="hint">Yalnızca @ogr.deu.edu.tr adresleri kabul edilir.</span></div>
+      <div class="field error"><label for="e2">Şifre</label><input class="input" id="e2" type="password"><span class="hint">Şifre en az 8 karakter olmalı.</span></div>
+    </form>
+
+    <h2>Etiketler ve uyarılar</h2>
+    <div class="row"><span class="badge yaklasan">Yaklaşan</span><span class="badge devam">Devam Ediyor</span><span class="badge tamamlandi">Tamamlandı</span><span class="chip">Yazılım</span></div>
+    <div class="alert info">Başvurunuz alındı, topluluk yanıtlayınca bildirim alacaksınız.</div>
+    <div class="alert warning">Hesabınız SKS onayı bekliyor.</div>
+    <div class="alert error">E-posta veya şifre hatalı.</div>
+
+    <h2>Kart</h2>
+    <div class="grid"><article class="card"><div class="cover">Konferans</div><div class="body"><span class="badge yaklasan">Yaklaşan</span><h3>Örnek etkinlik</h3><div class="meta">10 Aralık, 14:00</div></div></article></div>
+  </main>
+  <script src="../js/layout.js"></script>
+  <script>
+    renderNav('');
+    const renkler = { 'Lacivert': '--navy', 'Açık mavi': '--blue', 'Krem': '--cream', 'Hardal': '--gold', 'Kırık beyaz': '--white', 'Çilek': '--red' };
+    document.getElementById('renkler').innerHTML = Object.entries(renkler).map(([ad, v]) =>
+      `<div><div style="width:84px;height:48px;border-radius:8px;border:1px solid var(--line);background:var(${v})"></div><div class="meta">${ad}</div></div>`).join('');
+  </script>
+</body>
+</html>

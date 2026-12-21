@@ -1,0 +1,36 @@
+/* UniGo – mobil düzen (yalnızca dar ekranda etkili). js/mobil.js tarafından yüklenir. */
+@media (max-width: 720px) {
+  /* Üst menü: logo solda; dil/zil/profil sağda; ☰ düğmesi; bağlantılar açılır liste */
+  .nav { flex-wrap: wrap !important; gap: .3rem .5rem !important; padding-top: .45rem !important; padding-bottom: .45rem !important; }
+  .nav .logo img { height: 46px !important; margin: -4px -4px !important; }
+  .nav .nav-right { order: 1; width: auto !important; flex: 0 0 auto; margin-left: auto !important; gap: .4rem !important; justify-content: flex-end !important; }
+  .nav .nav-toggle {
+    order: 2; display: inline-flex !important; align-items: center; justify-content: center; position: relative;
+    width: 38px; height: 38px; padding: 0; margin: 0 !important; border: 1px solid #93B2F8; border-radius: 10px;
+    background: transparent; color: transparent; font-size: 0; line-height: 0; cursor: pointer;
+  }
+  .nav .nav-toggle::before, .nav .nav-toggle::after { content: ""; position: absolute; width: 18px; height: 2px; border-radius: 2px; background: #FCFDFF; transition: transform .2s ease, box-shadow .2s ease; }
+  .nav .nav-toggle::before { box-shadow: 0 6px 0 #FCFDFF, 0 -6px 0 #FCFDFF; }
+  .nav .nav-toggle[aria-expanded="true"]::before { transform: rotate(45deg); box-shadow: none; }
+  .nav .nav-toggle[aria-expanded="true"]::after { transform: rotate(-45deg); }
+  .nav ul#nav-links {
+    order: 3; flex: 0 0 100%; display: none !important; flex-direction: column; gap: 0 !important; overflow: visible !important;
+    margin: .2rem 0 .1rem; padding: .25rem 0 .35rem !important; border-top: 1px solid rgba(147,178,248,.3);
+  }
+  .nav ul#nav-links.open { display: flex !important; }
+  .nav ul#nav-links a.link { display: block; padding: .7rem .5rem !important; border-bottom: 0 !important; border-left: 3px solid transparent; }
+  .nav ul#nav-links a.link.active { border-left-color: #F1B94C; color: #F1B94C; }
+  .nav { padding-left: .75rem !important; padding-right: .75rem !important; }
+  .nav .logo img { height: 40px !important; }
+  .nav .btn.accent { white-space: nowrap; font-size: .74rem; padding: .35rem .5rem !important; }
+  .nav .lang { white-space: nowrap; font-size: .74rem; padding: .3rem .4rem !important; }
+  .nav:has(.hesap-ad) .nav-toggle { margin-left: auto !important; }   /* SKS/topluluk: menü düğmesi alt satırda sağa yaslanır */
+  .nav .cikis { white-space: nowrap; font-size: .74rem; padding: .3rem .45rem !important; }
+  .nav .hesap-ad { max-width: 4.6rem; font-size: .7rem !important; padding: .25rem .5rem !important; }
+  .nav .icon-btn { width: 36px; height: 36px; }
+
+  /* Sayfa taşmasın */
+  html, body { overflow-x: hidden; }
+  .hero .row { display: flex !important; flex-wrap: wrap; gap: .6rem; }
+  .hero .row .btn { display: inline-flex; align-items: center; justify-content: center; white-space: normal; text-align: center; flex: 1 1 auto; margin: 0 !important; }
+}

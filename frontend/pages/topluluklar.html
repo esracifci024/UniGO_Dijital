@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topluluklar – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/ziyaretci.css">
+  <link rel="stylesheet" href="../css/topluluklar.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="page">
+    <h1>Topluluklar</h1>
+    <p class="meta">Öğrenci topluluklarını tanıyın. Üyelik başvurusu ve etkinlikler için bir topluluğa tıklayın.</p>
+
+    <div class="filters">
+      <label>Faaliyet alanı
+        <select id="f-alan"><option value="">Tümü</option></select>
+      </label>
+      <button class="btn ghost" id="temizle" type="button">Filtreyi temizle</button>
+    </div>
+
+    <section id="liste" class="grid" aria-live="polite"></section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/communities-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    renderNav('topluluklar');
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const bas = ad => ad.split(' ').filter(Boolean).slice(0, 2).map(k => k[0].toLocaleUpperCase('tr-TR')).join('');
+    // Logo varsa gösterilir; yoksa ya da yüklenemezse baş harfler kalır.
+    const logo = c => logoGecerli(logoAdresi(c.logo_url))
+      ? `<div class="logo-mark has-logo" aria-hidden="true"><img src="${esc(logoAdresi(c.logo_url))}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-logo');this.replaceWith(document.createTextNode(this.dataset.bas))" data-bas="${esc(bas(c.ad))}"></div>`
+      : `<div class="logo-mark" aria-hidden="true">${esc(bas(c.ad))}</div>`;
+    // Karttaki kısa özet: iletişim/web satırları ve bağlantılar kesilir (hepsi detay sayfasında).
+    const ozet = m => String(m || '').replace(/\s*(İletişim|Web)\s*:.*$/is, '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+    const liste = document.getElementById('liste');
+    const secici = document.getElementById('f-alan');
+
+    function ciz(topluluklar) {
+      if (!topluluklar.length) {
+        liste.innerHTML = '<div class="empty">Bu faaliyet alanında topluluk bulunamadı. Filtreyi temizleyip tekrar deneyin.</div>';
+        return;
+      }
+      liste.innerHTML = topluluklar.map(c => `
+        <article class="card community-card">
+          <div class="top">
+            ${logo(c)}
+            <div><h3><a class="kart-link" href="topluluk-detay.html?id=${encodeURIComponent(c.id)}" title="${esc(c.ad)}">${esc(c.ad)}</a></h3>${c.fakulte ? `<div class="meta">${esc(c.fakulte)}</div>` : ''}</div>
+          </div>
+          <div class="body">
+            <p class="ozet">${esc(ozet(c.aciklama))}</p>
+            ${(c.faaliyet_alanlari || []).length ? `<div class="chips">${c.faaliyet_alanlari.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</div>` : ''}
+            <span class="detay">Detay →</span>
+          </div>
+        </article>`).join('');
+    }
+
+    async function yukle() {
+      try {
+        ciz(await getCommunities({ faaliyet_alani: secici.value }));
+      } catch (err) {
+        liste.innerHTML = '<div class="empty">Topluluklar yüklenemedi. Sayfayı yenileyip tekrar deneyin.</div>';
+      }
+    }
+
+    (async function basla() {
+      try {
+        const hepsi = await getCommunities({});
+        const alanlar = [...new Set(hepsi.flatMap(c => c.faaliyet_alanlari))].sort((a, b) => a.localeCompare(b, 'tr'));
+        secici.insertAdjacentHTML('beforeend', alanlar.map(a => `<option>${esc(a)}</option>`).join(''));
+        ciz(hepsi);
+      } catch (err) {
+        liste.innerHTML = '<div class="empty">Topluluklar yüklenemedi. Sayfayı yenileyip tekrar deneyin.</div>';
+      }
+    })();
+
+    secici.addEventListener('change', yukle);
+    document.getElementById('temizle').addEventListener('click', () => { secici.value = ''; yukle(); });
+  </script>
+</body>
+</html>

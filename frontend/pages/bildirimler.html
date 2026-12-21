@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bildirimler – UniGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/aurora.css">
+  <link rel="stylesheet" href="../css/bildirimler.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="bd">
+    <section class="bd-hero hero-inner">
+      <span class="leke l1"></span><span class="leke l2"></span><span class="leke l3"></span><span class="leke l4"></span>
+      <h1>Bildirimler</h1>
+      <p id="bd-ozet"></p>
+    </section>
+
+    <div class="bd-arac">
+      <div class="bd-sekme" role="tablist" aria-label="Bildirim türü">
+        <button type="button" role="tab" aria-selected="true" data-t="hepsi">Tümü</button>
+        <button type="button" role="tab" aria-selected="false" data-t="duyuru">Duyurular</button>
+        <button type="button" role="tab" aria-selected="false" data-t="hatirlatma">Hatırlatmalar</button>
+      </div>
+      <button type="button" class="bd-hepsi" id="bd-hepsi">Tümünü okundu yap</button>
+    </div>
+
+    <section class="bd-liste" id="bd-liste" aria-live="polite"></section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/student-api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/aurora.js"></script>
+  <script src="../js/bildirimler.js"></script>
+  <script>renderNav('bildirimler');</script>
+</body>
+</html>
