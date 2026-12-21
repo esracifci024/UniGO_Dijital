@@ -86,6 +86,9 @@
     const gun = iso => new Date(iso).getDate();
     const tarihYaz = iso => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
     const bas = ad => ad.split(' ').filter(Boolean).slice(0, 2).map(k => k[0].toLocaleUpperCase('tr-TR')).join('');
+    // Logosu olan topluluklarda baş harfler yerine logo gösterilir.
+    const LOGOLAR = { 'Yönetim Bilişim Sistemleri Topluluğu (YBST)': '../assets/topluluk/ybs.webp' };
+    const rozet = ad => LOGOLAR[ad] ? `<img src="${LOGOLAR[ad]}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff">` : esc(bas(ad));
     const yakinMi = iso => { const f = new Date(iso).getTime() - Date.now(); return f > -36e5 && f < 3 * 864e5; };
     const kalan = iso => { const g = Math.ceil((new Date(iso) - Date.now()) / 864e5); return g <= 0 ? 'Bugün' : g === 1 ? 'Yarın' : g + ' gün sonra'; };
     const bos = m => `<div class="empty">${m}</div>`;
@@ -94,7 +97,7 @@
       const yol = document.getElementById('kayan-yol'), kontrol = document.getElementById('kayan-kontrol'), nok = document.getElementById('noktalar');
       if (!etkinlikler.length) { yol.innerHTML = bos('Üyesi olduğun toplulukların yaklaşan etkinliği yok. Topluluklara göz atıp üyelik başvurusu yapabilirsin.'); return; }
       yol.innerHTML = etkinlikler.map(e => `<a class="slayt" href="etkinlikler.html">
-          <div class="uye-ust"><span class="yuvarlak" aria-hidden="true">${esc(bas(e.topluluk))}</span>
+          <div class="uye-ust"><span class="yuvarlak" aria-hidden="true">${rozet(e.topluluk)}</span>
             <div><b>${esc(e.topluluk)}</b><small class="uye-rozet">✓ Üyesin</small></div>
             <span class="gun-chip">${kalan(e.baslangic)}</span></div>
           <div class="slayt-alt"><span class="etiket">${esc(e.kategori)}</span>
@@ -138,8 +141,8 @@
           `<span class="stat"><b>${v.ogrenci.kayitli.length}</b>kayıtlı etkinlik</span>`;
 
         document.getElementById('uye-serit').innerHTML =
-          v.ogrenci.uyelikler.map(t => `<a class="uye-chip" href="topluluklar.html"><span class="yuvarlak" aria-hidden="true">${esc(bas(t))}</span>${esc(t)}<small class="uye-rozet">✓ Üye</small></a>`).join('') +
-          v.ogrenci.bekleyen.map(t => `<a class="uye-chip bekliyor" href="topluluklar.html"><span class="yuvarlak" aria-hidden="true">${esc(bas(t))}</span>${esc(t)}<small>Başvuru beklemede</small></a>`).join('');
+          v.ogrenci.uyelikler.map(t => `<a class="uye-chip" href="topluluklar.html"><span class="yuvarlak" aria-hidden="true">${rozet(t)}</span>${esc(t)}<small class="uye-rozet">✓ Üye</small></a>`).join('') +
+          v.ogrenci.bekleyen.map(t => `<a class="uye-chip bekliyor" href="topluluklar.html"><span class="yuvarlak" aria-hidden="true">${rozet(t)}</span>${esc(t)}<small>Başvuru beklemede</small></a>`).join('');
         // Gerçek veride üyelik ve topluluk duyurusu henüz yok: boş bölümler gizlenir.
         document.getElementById('topluluk-bolum').hidden = !USE_MOCK && !v.ogrenci.uyelikler.length && !v.ogrenci.bekleyen.length;
         document.getElementById('duyuru-bolum').hidden = !USE_MOCK && !v.duyurular.length;
@@ -158,7 +161,7 @@
           : bos('Yaklaşan etkinlik yok.');
 
         document.getElementById('duyurular').innerHTML = v.duyurular.length ? v.duyurular.map(d => `<div class="satir duyuru">
-            <div class="logo-yuvarlak" aria-hidden="true">${esc(bas(d.topluluk))}</div>
+            <div class="logo-yuvarlak" aria-hidden="true">${rozet(d.topluluk)}</div>
             <div><h3>${esc(d.topluluk)}</h3><div class="meta">${tarihYaz(d.tarih)}</div><p>${esc(d.baslik)}</p></div></div>`).join('')
           : bos('Üyesi olduğun topluluklardan henüz duyuru yok.');
       } catch (err) {

@@ -1,8 +1,11 @@
 // API katmanı. Sayfalar gerçek backend'i kullanır.
 // Backend olmadan denemek için adrese ?ornek=1 (ziyaretçi) ya da ?giris=1 (öğrenci) ekleyin: örnek veri gösterilir.
 // Seçim tarayıcıda kalır; sağ alttaki "Örnek veri" düğmesi, ?ornek=0, ?giris=0 ya da gerçek giriş kapatır.
+// GitHub Pages demosunda backend yok: örnek veri her zaman açıktır.
+const DEMO_SITESI = /\.github\.io$/i.test(location.hostname);
 const USE_MOCK = (() => {
   try {
+    if (DEMO_SITESI) return true;
     const q = new URLSearchParams(location.search);
     if (q.get('ornek') === '1' || q.get('giris') === '1') localStorage.setItem('unigo_ornek', '1');
     if (q.get('ornek') === '0' || q.get('giris') === '0') localStorage.removeItem('unigo_ornek');
@@ -49,7 +52,7 @@ function mockGet(path, params) {
 }
 
 // Örnek veri açıkken görünen düğme: gerçek veriyle karışmasın, tek tıkla kapatılsın.
-if (USE_MOCK) document.addEventListener('DOMContentLoaded', () => {
+if (USE_MOCK && !DEMO_SITESI) document.addEventListener('DOMContentLoaded', () => {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = 'Örnek veri · Kapat';
